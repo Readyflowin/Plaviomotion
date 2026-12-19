@@ -1,0 +1,7 @@
+﻿Previous work/
+dist/
+node_modules/
+.env
+.env.*
+*.log
+
