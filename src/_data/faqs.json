@@ -1,0 +1,86 @@
+[
+  {
+    "id": "general",
+    "label": "General",
+    "items": [
+      {
+        "q": "What does Plavio Motion actually do?",
+        "a": "We are an end-to-end video content partner for SaaS and AI companies. We research your audience and market, plan the content, write the scripts, set the creative direction, and produce the videos — explainers, software demos, launch films, motion graphics, and short-form social content."
+      },
+      {
+        "q": "How is that different from hiring a video editor?",
+        "a": "An editor turns your brief into a video. We write the brief. Research, ideas, scripts, and creative direction are part of the work, so your team isn't left doing all the thinking while someone else does the editing."
+      },
+      {
+        "q": "Who do you work with?",
+        "a": "Mainly US-based SaaS companies, AI startups, and software businesses that have a product in market and active marketing goals — founders, heads of marketing, product marketers, and growth teams. If you're outside SaaS but need clear, strategic video, we're happy to talk."
+      },
+      {
+        "q": "Is the work on this site client work?",
+        "a": "Much of it is independent concept work: self-initiated videos for real products, made to show how we approach a communication problem and what we can produce. Those pieces are labeled \"concept\" and are not commissioned or endorsed by the brands shown."
+      }
+    ]
+  },
+  {
+    "id": "process",
+    "label": "Process",
+    "items": [
+      {
+        "q": "Where does a project start?",
+        "a": "With your business, not a timeline. We look at your product, your ideal customers, your competitors, and what you need the content to achieve — then propose the stories and formats worth making."
+      },
+      {
+        "q": "How much of our time will it take?",
+        "a": "Far less than doing it yourselves. We need product access and time with the people who know it best at the start, then your feedback at a few key checkpoints — typically the script, the visual direction, and the edit."
+      },
+      {
+        "q": "Do you write the scripts?",
+        "a": "Yes. Hooks, scripts, and storytelling are a core part of what we do, informed by the research we do on your audience and your market."
+      },
+      {
+        "q": "How do you show our product on screen?",
+        "a": "We work from product access, screen recordings, design files, and brand assets, and often rebuild your interface in motion so it looks clean, stays accurate, and matches your brand."
+      }
+    ]
+  },
+  {
+    "id": "production",
+    "label": "Production",
+    "items": [
+      {
+        "q": "What kinds of videos do you make?",
+        "a": "Product explainers, software demos, product and feature launch videos, 2D and 3D motion graphics, founder-led content, and educational and short-form social content — plus cutdowns and repurposed versions for every channel."
+      },
+      {
+        "q": "Can you match our brand?",
+        "a": "Yes. Every piece is built around your brand — typography, color, tone of voice, and UI. If you don't have a motion style yet, we can help define one."
+      },
+      {
+        "q": "Which formats do you deliver?",
+        "a": "Whatever each channel needs: 16:9 for your site, YouTube, and sales decks; 9:16 and 1:1 for social; with captions and cutdowns where they help."
+      }
+    ]
+  },
+  {
+    "id": "engagements",
+    "label": "Engagements",
+    "items": [
+      {
+        "q": "What's the difference between a project and a partnership?",
+        "a": "A project is a single, defined piece of work — one explainer, launch film, or short-form package. A partnership is a recurring monthly engagement where we handle an agreed volume of research, planning, scripting, and production as an extension of your marketing team."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It depends on scope, format, and volume, so we don't publish fixed packages. After a first conversation we send a clear proposal."
+      },
+      {
+        "q": "Can we start with one video?",
+        "a": "Of course. Starting with a single project is a good way to see how we work before committing to anything ongoing."
+      },
+      {
+        "q": "How do we get started?",
+        "a": "Send a short note through the form or book a call. Tell us what you're building and what isn't landing yet — we'll take it from there."
+      }
+    ]
+  }
+]

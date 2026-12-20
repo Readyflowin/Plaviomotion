@@ -1,0 +1,16 @@
+{
+  "workCategories": [
+    { "id": "all", "label": "All work" },
+    { "id": "explainers", "label": "Explainers & demos" },
+    { "id": "launches", "label": "Launch videos" },
+    { "id": "motion", "label": "Motion graphics" },
+    { "id": "short-form", "label": "Short-form social" },
+    { "id": "direction", "label": "Creative direction" }
+  ],
+  "insightCategories": [
+    { "id": "all", "label": "All insights" },
+    { "id": "discovery", "label": "Discovery & Growth" },
+    { "id": "authority", "label": "Strategy & Video" },
+    { "id": "commercial", "label": "Buying & Partnerships" }
+  ]
+}

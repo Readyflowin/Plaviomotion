@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "saas-explainer-videos",
+    "name": "SaaS Explainer & Demo Videos",
+    "navLabel": "Explainers & demos",
+    "serviceType": "SaaS Explainer and Product Demo Video Production",
+    "seoTitle": "SaaS Explainer & Product Demo Videos | Plavio Motion",
+    "metaDescription": "End-to-end SaaS explainer and software demo videos built from ICP research, clear scripts, recreated UI motion, and 2D/3D storytelling.",
+    "eyebrow": "Explainers & software demos",
+    "h1": "Make complex software obvious.",
+    "lead": "From your homepage hero explainer to focused workflow demos for sales decks and onboarding — researched, scripted, and animated around the exact moment your product clicks.",
+    "problemHeading": "Why most software videos miss the mark",
+    "problemBody": "Raw screen recordings bury your best workflow under tiny sidebar text and throat-clearing. Generic template explainers skip what actually makes your product different. We combine buyer research, sharp scriptwriting, visual metaphors, and clean recreated UI motion so both executives and practitioners understand your value fast.",
+    "deliverables": [
+      "ICP, competitor, and messaging research notes",
+      "Concept framing, hooks, and full scriptwriting",
+      "Style frames, storyboard, and creative direction",
+      "Custom 2D, 3D, or recreated UI motion animation",
+      "Sound design, voiceover coordination, and mix",
+      "Multi-format delivery (16:9 web, 9:16 social, captions)"
+    ],
+    "whenToUse": [
+      {
+        "label": "Homepage hero video",
+        "detail": "45–90s narrative or hybrid explainer that earns attention from cold visitors."
+      },
+      {
+        "label": "Product & workflow demos",
+        "detail": "Tight, focused walkthroughs showing how real tasks run inside your UI."
+      },
+      {
+        "label": "Sales enablement",
+        "detail": "Shareable clips account executives drop into follow-up emails and decks."
+      },
+      {
+        "label": "AI & infra visualization",
+        "detail": "Clear visual metaphors when your product has no simple screenshot to show."
+      }
+    ],
+    "featuredWork": [
+      "inngest",
+      "sprinto",
+      "luminos-ai"
+    ],
+    "relatedInsights": [
+      "saas-explainer-video-vs-product-demo",
+      "why-saas-product-demo-isnt-converting",
+      "saas-explainer-video-cost-2027",
+      "types-of-saas-marketing-videos",
+      "marketing-complex-ai-saas-products",
+      "how-to-choose-saas-video-agency"
+    ],
+    "ctaLabel": "Book an explainer intro call",
+    "needKey": "Explainer / demo"
+  },
+  {
+    "slug": "product-launch-videos",
+    "name": "Product & Feature Launch Videos",
+    "navLabel": "Launch videos",
+    "serviceType": "SaaS Product and Feature Launch Video Production",
+    "seoTitle": "SaaS Product & Feature Launch Videos | Plavio Motion",
+    "metaDescription": "Give every major SaaS release a moment with launch films, feature announcements, and social cutdowns engineered to ship on release day.",
+    "eyebrow": "Product & feature launches",
+    "h1": "Give every release a moment.",
+    "lead": "Launch films and feature announcements that show the problem, what changed, and why it matters — built around your ship date so assets land on day one, not three weeks late.",
+    "problemHeading": "Stop letting six weeks of engineering ship quietly",
+    "problemBody": "Most SaaS feature launches get one dry changelog bullet list and a handful of polite likes. Working backwards from your launch date, we turn Tier 1 releases, major updates, and funding announcements into cohesive launch films paired with platform-native cutdowns for LinkedIn, X, Product Hunt, and sales follow-ups.",
+    "deliverables": [
+      "Launch-angle positioning and announcement script",
+      "Hero launch film (typically 30–75s, 16:9)",
+      "Platform-native cutdowns (9:16 vertical, 1:1, teasers)",
+      "Captions and mute-first kinetic typography for LinkedIn",
+      "Silent loop exports for launch pages and outbound email",
+      "Milestone schedule aligned backwards from release day"
+    ],
+    "whenToUse": [
+      {
+        "label": "Major feature releases",
+        "detail": "Turn Tier 1 roadmap milestones into clear buyer moments."
+      },
+      {
+        "label": "Product Hunt / public launches",
+        "detail": "Crisp sub-2-minute demos and visual teasers ready at launch."
+      },
+      {
+        "label": "Funding or rebrand milestones",
+        "detail": "Cohesive brand storytelling that shows where the company is headed."
+      },
+      {
+        "label": "Post-launch repurposing",
+        "detail": "Stretch one release story across weeks of educational social cuts."
+      }
+    ],
+    "featuredWork": [
+      "cytix",
+      "inngest",
+      "luminos-ai"
+    ],
+    "relatedInsights": [
+      "saas-feature-launch-content-checklist",
+      "turn-one-saas-feature-into-a-month-of-content",
+      "how-to-launch-a-saas",
+      "saas-product-distribution-gap",
+      "validate-a-saas-idea",
+      "should-you-build-a-saas-2027"
+    ],
+    "ctaLabel": "Scope your launch video",
+    "needKey": "Launch video"
+  },
+  {
+    "slug": "content-partnership",
+    "name": "Monthly SaaS Video Content Partnership",
+    "navLabel": "Content partnerships",
+    "serviceType": "Monthly B2B SaaS Video Content Retainer and Production Partnership",
+    "seoTitle": "Monthly SaaS Video Content Partnerships | Plavio Motion",
+    "metaDescription": "Your strategic video team on a monthly rhythm — ongoing ICP research, content planning, scripts, motion production, repurposing, and review for B2B SaaS.",
+    "eyebrow": "Monthly content partnership",
+    "h1": "Your video team, on a monthly rhythm.",
+    "lead": "Instead of re-onboarding a new freelancer every sprint — or paying three full-time salaries — plug in an end-to-end partner that plans, scripts, produces, repurposes, and improves your SaaS video engine every month.",
+    "problemHeading": "Built for lean marketing teams that ship continuously",
+    "problemBody": "Hiring a pure editor still leaves your founder or PMM doing the research, ideation, hook writing, and brief prep every week. A monthly partnership removes that thinking bottleneck: product context compounds, brand motion stays consistent, and one hero update turns into a steady stream of platform-native content.",
+    "deliverables": [
+      "Ongoing ICP, competitor, and objection research",
+      "Monthly content calendar mapped to product roadmap",
+      "Hooks, scripts, creative direction, and storyboards",
+      "Explainers, demos, launch clips, and vertical social video",
+      "Modular repurposing across 16:9, 9:16, and silent email loops",
+      "Monthly performance review feeding learnings into next round"
+    ],
+    "whenToUse": [
+      {
+        "label": "Steady LinkedIn visibility",
+        "detail": "Stay present between big launches with educational and founder-led video."
+      },
+      {
+        "label": "Frequent product releases",
+        "detail": "Ship release videos alongside sprints without scrambling for vendors."
+      },
+      {
+        "label": "Zero management bloat",
+        "detail": "One accountable partner lead with clear milestone locks."
+      },
+      {
+        "label": "Start safely first",
+        "detail": "Prefer to test fit first? Start with one scoped project before moving monthly."
+      }
+    ],
+    "featuredWork": [
+      "sprinto",
+      "cytix",
+      "inngest"
+    ],
+    "relatedInsights": [
+      "video-content-retainers-vs-one-off-projects",
+      "b2b-saas-organic-content-strategy",
+      "in-house-video-vs-outsourcing-saas",
+      "what-is-white-label-video-production",
+      "saas-team-creative-agency-partnerships",
+      "measure-saas-video-roi"
+    ],
+    "ctaLabel": "Explore a partnership",
+    "needKey": "Ongoing partnership"
+  }
+]

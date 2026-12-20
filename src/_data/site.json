@@ -1,0 +1,20 @@
+{
+  "_setupNote": "CONFIRM BEFORE LIVE LAUNCH: Set canonicalOrigin, contactEmail, formEndpoint, bookingUrl, legalEntity, jurisdiction, founderName, and socialProfiles. Leave empty strings rather than fake values; the contact form will never fake success when formEndpoint is empty.",
+  "name": "Plavio Motion",
+  "tagline": "Strategic video content for SaaS",
+  "canonicalOrigin": "https://plaviomotion.com",
+  "description": "Plavio Motion is an end-to-end video content and motion graphics partner for US-based B2B SaaS and AI companies: ICP research, content strategy, scriptwriting, motion graphics, product explainers, launch films, and short-form video.",
+  "locale": "en_US",
+  "themeColor": "#f2f0eb",
+  "defaultOgImage": "/assets/og/og-default.jpg",
+  "contactEmail": "",
+  "formEndpoint": "",
+  "bookingUrl": "",
+  "legalEntity": "Plavio Motion [CONFIRM LEGAL ENTITY]",
+  "jurisdiction": "[CONFIRM COUNTRY / STATE]",
+  "authorName": "Plavio Motion Editorial Team",
+  "authorUrl": "/about/",
+  "socialProfiles": [],
+  "aiCrawlerPolicy": "open",
+  "publishDate": "2026-12-20"
+}

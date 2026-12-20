@@ -1,0 +1,308 @@
+[
+  {
+    "articleNumber": 1,
+    "slug": "should-you-build-a-saas-2027",
+    "imageId": "art01-build-vs-distribute.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art01-build-vs-distribute.webp`]**\n- **Placement:** Directly beneath the 3 bullets above\n- **Type:** Conceptual trend diagram (**no fabricated y-axis statistics!**)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Crossing conceptual lines over time: *Barrier to Building Software* sloping downward vs. *Competition for Buyer Attention & Distribution* sloping upward. Clearly labeled **\"Conceptual Illustration.\"**\n- **Alt text:** `\"Conceptual diagram contrasting lower software build barriers with rising competition for customer attention\"`"
+  },
+  {
+    "articleNumber": 1,
+    "slug": "should-you-build-a-saas-2027",
+    "imageId": "art01-go-nogo-matrix.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art01-go-nogo-matrix.webp`]**\n- **Placement:** Directly beneath the table\n- **Type:** Evaluation scorecard graphic\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Clean printable five-row checklist (*Urgency · Buyer Access · Moat · Retention · Clarity of Value*) with *Pause / Test / Build* score strip.\n- **Alt text:** `\"Five-criteria SaaS viability scorecard evaluating problem urgency, buyer access, distribution, switching costs, and defensibility\"`"
+  },
+  {
+    "articleNumber": 2,
+    "slug": "saas-business-opportunities-2027",
+    "imageId": "art02-opportunity-map.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art02-opportunity-map.webp`]**\n- **Placement:** Directly beneath the 4-filter list\n- **Type:** 2×2 conceptual quadrant diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Axes *Buyer Reachability* vs. *Workflow Pain / Switching Cost*, placing four clusters: *Vertical Operations*, *Compliance & Security Ops*, *Unstructured-Doc AI Workflows*, and *Developer / RevOps Glue*.\n- **Alt text:** `\"2x2 matrix comparing four B2B SaaS opportunity clusters by buyer reachability and workflow pain\"`"
+  },
+  {
+    "articleNumber": 2,
+    "slug": "saas-business-opportunities-2027",
+    "imageId": "art02-validation-card.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art02-validation-card.webp`]**\n- **Placement:** Directly beneath the bullet list below\n- **Type:** Template scorecard visual\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Clean four-box card: *Who Hurts (Exact Role + Company Type) · Current Broken Workaround · 2-Week Proof-of-Payment Test · Biggest Adoption Risk*.\n- **Alt text:** `\"Template checklist card for stress-testing a SaaS market hypothesis before development\"`"
+  },
+  {
+    "articleNumber": 3,
+    "slug": "best-ai-saas-builders-2027",
+    "imageId": "art03-tool-taxonomy.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art03-tool-taxonomy.webp`]**\n- **Placement:** Directly beneath the alert above\n- **Type:** Three-column spectrum diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left → Right axis showing *Lower Technical Barrier / Faster Managed Deploy* to *Full Repo Control / Production Engineering*: Col 1 **Prompt-to-App Builders** (`Lovable`, `Bolt.new`, `Replit`), Col 2 **UI Generators & AI IDEs** (`v0`, `Cursor`, `Windsurf`, `GitHub Copilot`), Col 3 **Agentic Coding CLIs / Platforms** (`Claude Code`, `OpenAI Codex`, `Google Antigravity`).\n- **Alt text:** `\"Spectrum diagram grouping AI SaaS builders into prompt-to-app builders, AI IDEs and UI generators, and autonomous coding agents\"`"
+  },
+  {
+    "articleNumber": 3,
+    "slug": "best-ai-saas-builders-2027",
+    "imageId": "art03-firebase-migration.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art03-firebase-migration.webp`]**\n- **Placement:** Directly beneath the timeline note\n- **Type:** Three-node timeline diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** *June 22, 2026 (New sign-ups & workspaces disabled)* → *Migration Window (Export repos/projects)* → *March 22, 2027 (Full platform shutdown)* with arrows pointing to *Google AI Studio (prototyping)* and *Google Antigravity (code-first agentic IDE)*.\n- **Alt text:** `\"Timeline graphic showing Firebase Studio sign-up closure on June 22, 2026 and scheduled shutdown on March 22, 2027\"`"
+  },
+  {
+    "articleNumber": 3,
+    "slug": "best-ai-saas-builders-2027",
+    "imageId": "art03-matrix-summary.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art03-matrix-summary.webp`]**\n- **Placement:** Directly beneath the matrix table\n- **Type:** Founder-profile picker visual\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Three horizontal cards: *Non-Technical Founder (Test MVP fast → Lovable / Bolt / Replit)* · *Solo Technical Founder (Ship clean repo → Claude Code / Codex / Cursor / Antigravity)* · *Design-Led Frontend Team (Polish UI fast → v0 + IDE)*.\n- **Alt text:** `\"Summary visual matching non-technical founders, solo engineers, and product teams to appropriate AI development tools\"`"
+  },
+  {
+    "articleNumber": 4,
+    "slug": "how-to-launch-a-saas",
+    "imageId": "art04-launch-phases.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art04-launch-phases.webp`]**\n- **Placement:** Directly beneath Phase 2\n- **Type:** Four-stage horizontal timeline diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** *Pre-Launch Prep (T-4 wks)* → *Assets & Demo (T-2 wks)* → *Launch Week (Day 0)* → *First 30 Days Learning & Retention*.\n- **Alt text:** `\"Four-phase SaaS launch timeline from pre-launch positioning through post-launch learning\"`"
+  },
+  {
+    "articleNumber": 4,
+    "slug": "how-to-launch-a-saas",
+    "imageId": "art04-channel-fit.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art04-channel-fit.webp`]**\n- **Placement:** Directly beneath the Channel table\n- **Type:** Visual comparison grid\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Clean four-tile comparison pairing *Outreach / Product Hunt / LinkedIn / Niche Communities* with *Best SaaS Category* and *What to Expect*.\n- **Alt text:** `\"Channel comparison matching SaaS launch destinations to product type and buyer intent\"`"
+  },
+  {
+    "articleNumber": 5,
+    "slug": "validate-a-saas-idea",
+    "imageId": "art05-evidence-ladder.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art05-evidence-ladder.webp`]**\n- **Placement:** Directly above the 5-item ladder summary\n- **Type:** Ascending staircase infographic\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Bottom → Top: *1. Polite compliment (\"Sounds cool!\")* → *2. Specific workflow shared* → *3. Email / waitlist signup* → *4. Signed LOI / pilot commitment* → *5. Paid deposit / pilot invoice*.\n- **Alt text:** `\"Validation evidence ladder ranking signals from polite compliments at the bottom to paid pilots at the top\"`"
+  },
+  {
+    "articleNumber": 5,
+    "slug": "validate-a-saas-idea",
+    "imageId": "art05-21day-sprint.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art05-21day-sprint.webp`]**\n- **Placement:** Directly beneath the table\n- **Type:** Three-week calendar diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** *Week 1: 12–15 Discovery Interviews & Workaround Audit* → *Week 2: Synthesize Top Pain + Simple Offer Page / Prototype* → *Week 3: Pitch 3 Paid Pilots or LOIs & Run Go/No-Go Check*.\n- **Alt text:** `\"Three-week SaaS validation sprint roadmap covering interviews, offer testing, and paid pilots\"`"
+  },
+  {
+    "articleNumber": 6,
+    "slug": "define-saas-ideal-customer-profile",
+    "imageId": "art06-icp-vs-persona.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art06-icp-vs-persona.webp`]**\n- **Placement:** Directly beneath the comparison table\n- **Type:** Concentric layered diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Outer ring = *ICP (Company Fit: Industry, Stage, Tech Stack, Triggers)* enclosing three inner cards = *Buying Committee Personas (Economic Buyer / Champion / End User)*, plus a small crossed-out *Anti-Persona* chip outside the ring.\n- **Alt text:** `\"Diagram showing the relationship between account-level Ideal Customer Profile criteria and individual buyer committee personas\"`"
+  },
+  {
+    "articleNumber": 6,
+    "slug": "define-saas-ideal-customer-profile",
+    "imageId": "art06-icp-to-video.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art06-icp-to-video.webp`]**\n- **Placement:** Directly beneath the 4-bullet translation list\n- **Type:** Linear flow diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Four connected blocks: *1. Raw Customer Phrase* → *2. Core Buying Trigger / Objection* → *3. Video Hook & Content Angle* → *4. Specific Proof Beat*.\n- **Alt text:** `\"Workflow diagram translating raw customer interview language into a targeted video hook and visual proof beat\"`"
+  },
+  {
+    "articleNumber": 7,
+    "slug": "ai-saas-vs-traditional-saas",
+    "imageId": "art07-deterministic-vs-ai.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art07-deterministic-vs-ai.webp`]**\n- **Placement:** Directly beneath the comparison table\n- **Type:** Split architecture diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left = *Traditional SaaS (Input → Rules → Exact Output → Predictable Hosting)*. Right = *AI SaaS (Messy Input → Model API + Context → Probabilistic Output + Human Review / Evals → Variable Token Cost)*.\n- **Alt text:** `\"Comparison diagram contrasting deterministic traditional SaaS workflows with probabilistic AI SaaS outputs and variable costs\"`"
+  },
+  {
+    "articleNumber": 7,
+    "slug": "ai-saas-vs-traditional-saas",
+    "imageId": "art07-ai-decision-table.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art07-ai-decision-table.webp`]**\n- **Placement:** Directly beneath the 3 bullets below\n- **Type:** Decision visual card\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Scorecard comparing *Data Messiness · Tolerance for Imperfection · Cost of Error · Available Deterministic Alternative* to guide *Traditional vs. Hybrid AI-Assisted vs. AI-Native*.\n- **Alt text:** `\"Comparison chart mapping traditional and AI SaaS across margins, model risk, trust requirements, and demo complexity\"`"
+  },
+  {
+    "articleNumber": 8,
+    "slug": "market-a-saas-with-no-audience",
+    "imageId": "art08-channel-horizon.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art08-channel-horizon.webp`]**\n- **Placement:** Directly beneath the Two-Track table\n- **Type:** Two-track horizontal timeline diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Top short lane = *Fast-Loop (Direct Outbound · Communities · 1:1 Demos — Days 1–30)*; Bottom long lane = *Compounding (LinkedIn Video · Search · YouTube — Months 3–12+)*.\n- **Alt text:** `\"Two-track acquisition diagram separating fast-feedback outreach channels from compounding organic content channels\"`"
+  },
+  {
+    "articleNumber": 8,
+    "slug": "market-a-saas-with-no-audience",
+    "imageId": "art08-zero-audience-stack.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art08-zero-audience-stack.webp`]**\n- **Placement:** Directly beneath Step 4\n- **Type:** Four-block minimal infographic\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Minimum viable early distribution stack: *1. Tight ICP List (50–100 accounts) · 2. One Clear Demo Video · 3. One Active Channel (LinkedIn / Community) · 4. Weekly Feedback Loop*.\n- **Alt text:** `\"Minimal four-part early distribution stack for SaaS founders starting without an existing audience\"`"
+  },
+  {
+    "articleNumber": 9,
+    "slug": "saas-product-distribution-gap",
+    "imageId": "art09-4-bottlenecks.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art09-4-bottlenecks.webp`]**\n- **Placement:** Directly beneath the 4-bottleneck diagnostic table\n- **Type:** 2×2 diagnostic matrix diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Four clean quadrants: *PMF & Retention*, *Differentiation*, *Distribution*, and *Messaging Clarity*, each paired with one crisp diagnostic question so founders can self-locate honestly.\n- **Alt text:** `\"Diagnostic matrix distinguishing product-market fit, differentiation, distribution, and messaging bottlenecks in B2B SaaS\"`"
+  },
+  {
+    "articleNumber": 9,
+    "slug": "saas-product-distribution-gap",
+    "imageId": "art09-communication-gap.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art09-communication-gap.webp`]**\n- **Placement:** Directly beneath item #3 above\n- **Type:** Editorial illustration\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left side = intricate, dense engineering blueprint representing *\"What you built\"*; right side = crisp, calm single-sentence takeaway & clear buyer reaction representing *\"What the market understands\"*, connected by a clean bridge labeled *Clarity + Distribution*.\n- **Alt text:** `\"Editorial illustration depicting the communication gap between a complex software product and what buyers understand\"`"
+  },
+  {
+    "articleNumber": 10,
+    "slug": "why-saas-product-demo-isnt-converting",
+    "imageId": "art10-live-vs-async.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art10-live-vs-async.webp`]**\n- **Placement:** Directly beneath the Live vs. Public table\n- **Type:** Comparison timeline diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Side-by-side timeline contrasting *Live Sales Demo (30–45 min, interactive Q&A branches)* vs. *Public Website Demo (60–180s, linear problem → action → result narrative)*.\n- **Alt text:** `\"Comparison diagram distinguishing interactive live sales demos from concise public product demo videos\"`"
+  },
+  {
+    "articleNumber": 10,
+    "slug": "why-saas-product-demo-isnt-converting",
+    "imageId": "art10-demo-before-after.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art10-demo-before-after.webp`]**\n- **Placement:** Directly beneath the Before-and-After rewrite\n- **Type:** Annotated side-by-side script card\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left muted card = *Menu-Tour Script (generic, sidebar-first)*; Right highlighted card = *Problem-Led Script (buyer trigger → old friction → 40s resolution)*.\n- **Alt text:** `\"Before-and-after comparison contrasting a feature-tour demo script against a problem-led SaaS demo opening\"`"
+  },
+  {
+    "articleNumber": 11,
+    "slug": "types-of-saas-marketing-videos",
+    "imageId": "art11-funnel-map.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art11-funnel-map.webp`]**\n- **Placement:** Directly beneath the Format Matrix\n- **Type:** Horizontal funnel diagram (infographic)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left-to-right buyer journey (*Awareness → Evaluation → Decision → Activation & Retention*) placing all 7 video formats cleanly at their primary stage.\n- **Alt text:** `\"SaaS buyer funnel map placing seven video formats across awareness, evaluation, conversion, and onboarding stages\"`"
+  },
+  {
+    "articleNumber": 11,
+    "slug": "types-of-saas-marketing-videos",
+    "imageId": "art11-priority-order.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art11-priority-order.webp`]**\n- **Placement:** Directly beneath the 3-stage list below\n- **Type:** Three-step ladder diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** *Stage 1: Clarity (1 Homepage Explainer or Hybrid Demo)* → *Stage 2: Momentum (Tier 1 Launch Film + Recurring Short-Form)* → *Stage 3: Scale (Testimonials + Onboarding Library)*.\n- **Alt text:** `\"Three-stage priority diagram recommending which SaaS video formats to produce first as a company grows\"`"
+  },
+  {
+    "articleNumber": 12,
+    "slug": "saas-explainer-video-vs-product-demo",
+    "imageId": "art12-explainer-vs-demo-split.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art12-explainer-vs-demo-split.webp`]**\n- **Placement:** Directly after the comparison table\n- **Type:** Comparison visual / narrative flow diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left lane = *Explainer (Buyer Problem → Concept Metaphor → Business Outcome, 45–90s)*. Right lane = *Product Demo (Workflow Trigger → Step-by-Step UI → Verifiable Result, 1–5 min)*.\n- **Alt text:** `\"Split graphic comparing the narrative flow of a SaaS explainer video against a step-by-step product demo\"`"
+  },
+  {
+    "articleNumber": 12,
+    "slug": "saas-explainer-video-vs-product-demo",
+    "imageId": "art12-hybrid-spectrum.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art12-hybrid-spectrum.webp`]**\n- **Placement:** Directly under the 3-point spectrum list above\n- **Type:** Original spectrum diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Horizontal spectrum bar from *100% Concept Animation* (left) → *Hybrid Story + Recreated UI* (center) → *100% Screen Walkthrough* (right), with subtle pin markers labeling three independent concept examples: *Inngest (Concept)*, *Sprinto (Concept)*, *Luminos AI (Concept)*, and *Tally (Concept)*.\n- **Alt text:** `\"Spectrum diagram placing concept animation, hybrid UI storytelling, and screen walkthroughs from abstract to hands-on\"`"
+  },
+  {
+    "articleNumber": 13,
+    "slug": "saas-feature-launch-content-checklist",
+    "imageId": "art13-launch-tiers.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art13-launch-tiers.webp`]**\n- **Placement:** Directly beneath the Tier table\n- **Type:** Three-column tier visual (infographic)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Escalating bars for *Tier 3 (Changelog Only)*, *Tier 2 (UI Clip + Segment Email)*, and *Tier 1 (Hero Launch Film + Full Campaign + Cutdowns)*—highlighting disciplined budget allocation.\n- **Alt text:** `\"Three-tier SaaS launch matrix matching feature significance to appropriate marketing and video investment\"`"
+  },
+  {
+    "articleNumber": 13,
+    "slug": "saas-feature-launch-content-checklist",
+    "imageId": "art13-launch-timeline.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art13-launch-timeline.webp`]**\n- **Placement:** Directly beneath Phase 4\n- **Type:** Horizontal Gantt-style timeline diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Six-week strip from *T-4 wks (Position & Segment)* → *T-3 wks (Script & UI Capture)* → *T-1 wk (Final QA & Internal Enablement)* → *Day 0 (Launch)* → *+2 wks (Repurpose & Adoption Review)*.\n- **Alt text:** `\"Six-week SaaS feature launch content timeline from positioning through post-launch repurposing\"`"
+  },
+  {
+    "articleNumber": 14,
+    "slug": "saas-features-vs-outcomes-messaging",
+    "imageId": "art14-fbo-ladder.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art14-fbo-ladder.webp`]**\n- **Placement:** Directly beneath the table above\n- **Type:** Three-tier progression visual (infographic)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Rising 3-step ladder: *Feature (What it has)* → *Benefit (What it does)* → *Outcome (What changes for the buyer)*, noting *Proof* sits underneath to keep claims credible.\n- **Alt text:** `\"Three-tier messaging ladder showing the progression from software feature to functional benefit to customer outcome\"`"
+  },
+  {
+    "articleNumber": 14,
+    "slug": "saas-features-vs-outcomes-messaging",
+    "imageId": "art14-script-bridge.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art14-script-bridge.webp`]**\n- **Placement:** Directly beneath Beat 4\n- **Type:** Four-beat horizontal timeline diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Four clean blocks across 30 seconds: *0–6s Friction* → *6–12s Old Workaround* → *12–24s Mechanism Proof* → *24–30s Outcome + CTA*.\n- **Alt text:** `\"Four-beat video script framework translating a positioning statement into a 30-second SaaS narrative\"`"
+  },
+  {
+    "articleNumber": 15,
+    "slug": "b2b-saas-organic-content-strategy",
+    "imageId": "art15-3-pillars.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art15-3-pillars.webp`]**\n- **Placement:** Directly beneath Pillar #3\n- **Type:** Triad architecture diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Three overlapping circles/columns (*Buyer Problem Education · Product-Led Walkthroughs · Founder POV*) funneling cleanly into *LinkedIn Native Video + Search / YouTube + Website Assets*.\n- **Alt text:** `\"Three-pillar B2B SaaS organic content model connecting buyer education, product walkthroughs, and founder perspective to distribution channels\"`"
+  },
+  {
+    "articleNumber": 15,
+    "slug": "b2b-saas-organic-content-strategy",
+    "imageId": "art15-compounding-curve.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art15-compounding-curve.webp`]**\n- **Placement:** Directly beneath the Growth Horizons table\n- **Type:** Conceptual phased timeline (**no fabricated pipeline numbers!**)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Gentle upward curve marked *Months 1–3: Habit & Voice* → *Months 4–6: Search & Sales Reuse* → *Months 6–12+: Compounding Inbound & Memory*.\n- **Alt text:** `\"Conceptual timeline illustrating phased expectations for B2B SaaS organic content from consistency to compounding awareness\"`"
+  },
+  {
+    "articleNumber": 16,
+    "slug": "marketing-complex-ai-saas-products",
+    "imageId": "art16-buzzword-vs-workflow.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art16-buzzword-vs-workflow.webp`]**\n- **Placement:** Directly after the comparison table\n- **Type:** Split comparison visual\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left card (dimmed, crossed-out sparkle icon): *\"Supercharge ops with autonomous AI magic.\"* Right card (crisp light/orange structured flow): *Messy Input → Visible Step / Guardrail → Verifiable Output*.\n- **Alt text:** `\"Comparison visual replacing vague AI marketing buzzwords with a concrete input-to-output workflow explanation\"`"
+  },
+  {
+    "articleNumber": 16,
+    "slug": "marketing-complex-ai-saas-products",
+    "imageId": "art16-visual-modes.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art16-visual-modes.webp`]**\n- **Placement:** Directly beneath the 3 visual modes list\n- **Type:** Three-panel comparison diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Three clean framed cards side-by-side: *1. Abstract Metaphor (Concept / Infrastructure)* · *2. Recreated Workflow UI (Homepage Explainer / Launch)* · *3. Real Screen Sandbox (Technical Proof / Docs)*. Include small tag under each indicating funnel stage (*Top → Mid → Evaluation*).\n- **Alt text:** `\"Three-panel diagram comparing abstract motion metaphors, recreated workflow UI, and real screen recordings for AI SaaS videos\"`"
+  },
+  {
+    "articleNumber": 17,
+    "slug": "saas-explainer-video-cost-2027",
+    "imageId": "art17-cost-tiers-2026.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art17-cost-tiers-2026.webp`]**\n- **Placement:** Directly beneath the benchmarks table\n- **Type:** Horizontal range bar chart (infographic)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Four clean horizontal price bands clearly subtitled ***\"2026 Published Market Ranges — Not Confirmed 2027 Quotes\"***: *Self-Serve AI/Templates (\\$15–\\$50/mo)*, *Lean Fixed-Scope Studios (\\$2K–\\$5K)*, *Specialized SaaS Agencies (\\$5K–\\$20K+)*, *Bespoke 3D / Live-Action (\\$10K–\\$50K+)*.\n- **Alt text:** `\"Horizontal range chart comparing 2026 published market price tiers for SaaS explainer videos across four production categories\"`"
+  },
+  {
+    "articleNumber": 17,
+    "slug": "saas-explainer-video-cost-2027",
+    "imageId": "art17-cost-drivers.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art17-cost-drivers.webp`]**\n- **Placement:** Directly after factor #7\n- **Type:** Qualitative breakdown diagram (**no invented percentages!**)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Clean visual block diagram grouping the 7 quote drivers into 4 buckets: *Thinking (ICP Research + Script)*, *Craft (Custom Design / UI / 3D)*, *Finishing (Voiceover + Sound + Licensing)*, and *Scope (Length + Cutdowns + Timeline / Revisions)*.\n- **Alt text:** `\"Visual diagram grouping the seven scope drivers that determine SaaS explainer video budgets\"`"
+  },
+  {
+    "articleNumber": 18,
+    "slug": "measure-saas-video-roi",
+    "imageId": "art18-metric-matrix.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art18-metric-matrix.webp`]**\n- **Placement:** Directly beneath the table above\n- **Type:** Three-tier KPI matrix infographic\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Clean visual columns for *Awareness · Evaluation · Conversion* highlighting *What to Track* (green/orange focus) vs. *Vanity Trap* (muted strikethrough).\n- **Alt text:** `\"Metric matrix matching B2B SaaS video goals across awareness, evaluation, and conversion to meaningful KPIs instead of vanity views\"`"
+  },
+  {
+    "articleNumber": 18,
+    "slug": "measure-saas-video-roi",
+    "imageId": "art18-attribution-gap.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art18-attribution-gap.webp`]**\n- **Placement:** Directly beneath the paragraph above\n- **Type:** Two-path journey diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Top path = *Trackable (UTM Click → Video → Demo Form)*. Bottom path = *Dark Social / Untracked (LinkedIn Video → Private Slack Share → Direct Google Search → Demo Form)*—showing why self-reported attribution closes the blind spot.\n- **Alt text:** `\"Diagram illustrating trackable UTM referral paths alongside untracked dark-social touches in B2B SaaS buying journeys\"`"
+  },
+  {
+    "articleNumber": 19,
+    "slug": "turn-one-saas-feature-into-a-month-of-content",
+    "imageId": "art19-hub-spoke-repurpose.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art19-hub-spoke-repurpose.webp`]**\n- **Placement:** Directly after item #8 above\n- **Type:** Radial hub-and-spoke diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Center node labeled *1 Core SaaS Feature Release* branching cleanly into 8 labeled spokes (*Hero Clip · Problem Hook · UI Walkthrough · Use-Case Story · Objection Handler · Educational Lesson · Founder POV · Sales Loop*), tagged with light funnel colors (*Awareness / Evaluation / Conversion*).\n- **Alt text:** `\"Radial diagram showing one SaaS feature release expanding into eight distinct video and social content formats\"`"
+  },
+  {
+    "articleNumber": 19,
+    "slug": "turn-one-saas-feature-into-a-month-of-content",
+    "imageId": "art19-4week-calendar.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art19-4week-calendar.webp`]**\n- **Placement:** Directly after the Week 1–4 table\n- **Type:** Editorial calendar visual (infographic)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Clean four-week horizontal strip (`W1`–`W4`) with two slotted cards per week matching the exact table above, subtle pill badge reading ***\"Illustrative Example\"***, and tiny icons indicating *16:9 Web*, *9:16 Social*, *Sales Email*.\n- **Alt text:** `\"Illustrative four-week B2B SaaS content calendar showing how repurposed feature angles maintain steady visibility\"`"
+  },
+  {
+    "articleNumber": 20,
+    "slug": "in-house-video-vs-outsourcing-saas",
+    "imageId": "art20-cost-comparison.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art20-cost-comparison.webp`]**\n- **Placement:** Directly beneath the cost paragraph\n- **Type:** Horizontal bar infographic\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Two solid fixed bars (*BLS May 2025 Editor Base Median: \\$75.4K/yr* · *BLS May 2025 Animator Base Median: \\$102.0K/yr*, clearly tagged **\"Base salary only — excludes benefits, gear & overhead\"**) contrasted visually with a modular dashed band showing *Flexible Outsourced Scope (Projects / Monthly Partnerships)* without inventing Plavio rates.\n- **Alt text:** `\"Chart illustrating May 2025 US BLS median base salaries for video editors and animators alongside flexible outsourcing considerations\"`"
+  },
+  {
+    "articleNumber": 20,
+    "slug": "in-house-video-vs-outsourcing-saas",
+    "imageId": "art20-decision-tree.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art20-decision-tree.webp`]**\n- **Placement:** Directly beneath the Hybrid section\n- **Type:** Decision flowchart\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Three yes/no gates: *1. Weekly filming + constant Slack edits?* → *2. Already have internal script/strategy capacity?* → *3. Need 2D/3D/UI craft peaks?* Routing cleanly to **Hire In-House**, **Outsource to Partner**, or **Hybrid Setup**.\n- **Alt text:** `\"Decision flowchart helping SaaS marketing leaders choose between in-house video hiring, outsourcing, or a hybrid setup\"`"
+  },
+  {
+    "articleNumber": 21,
+    "slug": "what-is-white-label-video-production",
+    "imageId": "art21-whitelabel-flow.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art21-whitelabel-flow.webp`]**\n- **Placement:** Directly beneath the two operating styles\n- **Type:** Three-lane swimlane workflow diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Three clean horizontal lanes: *End Client* ↔ *Your Agency (Relationship, Billing, Brand Strategy, Approvals)* ↔ *White-Label Partner (Invisible Scripting, Motion, UI, QA, Clean Handoff)*.\n- **Alt text:** `\"Three-lane workflow diagram illustrating client communication boundaries in a white-label video production partnership\"`"
+  },
+  {
+    "articleNumber": 21,
+    "slug": "what-is-white-label-video-production",
+    "imageId": "art21-ip-checklist.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art21-ip-checklist.webp`]**\n- **Placement:** Directly beneath the IP section\n- **Type:** Five-item contractual checkpoint infographic\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Five clean cards: *1. Mutual NDA · 2. Non-Solicitation · 3. Signed WFH + Assignment · 4. Commercial Asset Licenses (Music/Fonts/VO) · 5. Editable Source-File Terms*.\n- **Alt text:** `\"Checklist infographic summarizing five contractual protections for white-label agency video production\"`"
+  },
+  {
+    "articleNumber": 22,
+    "slug": "white-label-partner-vs-freelancer-vs-in-house",
+    "imageId": "art22-3model-matrix.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art22-3model-matrix.webp`]**\n- **Placement:** Directly beneath the table above\n- **Type:** Visual rating scorecard\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Three columns (*Freelancer / White-Label Partner / In-House*) with clean dot ratings across *Margin Predictability · Surge Capacity · QA Overhead · Skill Breadth · Low Fixed Risk*.\n- **Alt text:** `\"Three-column comparison matrix evaluating freelancers, white-label partners, and in-house hires for agencies\"`"
+  },
+  {
+    "articleNumber": 22,
+    "slug": "white-label-partner-vs-freelancer-vs-in-house",
+    "imageId": "art22-capacity-wave.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art22-capacity-wave.webp`]**\n- **Placement:** Directly beneath the Utilization Trap section\n- **Type:** Conceptual capacity line chart (**no invented dollar numbers!**)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Wavy client-demand line dipping below and spiking above a flat horizontal *Fixed In-House Baseline*, with shaded peaks cleanly labeled *White-Label Surge Buffer*.\n- **Alt text:** `\"Conceptual chart illustrating variable agency video demand versus fixed in-house capacity filled by a flexible partner\"`"
+  },
+  {
+    "articleNumber": 23,
+    "slug": "how-to-choose-saas-video-agency",
+    "imageId": "art23-agency-scorecard.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art23-agency-scorecard.webp`]**\n- **Placement:** Directly beneath Criteria #8\n- **Type:** Printable evaluation scorecard (infographic)\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Clean 8-row rubric (*Clarity · SaaS Fluency · Strategy/Script · Labeling Honesty · Milestone Gates · Scope Clarity · IP/Licenses · AI Policy*) with blank columns for *Vendor A / Vendor B / Vendor C* (`1–5`).\n- **Alt text:** `\"Blank B2B SaaS video agency evaluation scorecard across eight criteria including strategy, transparency, and IP rights\"`"
+  },
+  {
+    "articleNumber": 23,
+    "slug": "how-to-choose-saas-video-agency",
+    "imageId": "art23-red-flags.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art23-red-flags.webp`]**\n- **Placement:** Directly beneath the 4-card list below\n- **Type:** Four-card alert visual\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Four clean warning tiles: *Montage-Only Reels · Disguised Spec Work · Missing Written IP/Licenses · Zero Discovery Questions*.\n- **Alt text:** `\"Four-card infographic highlighting common red flags when vetting SaaS video production agencies\"`"
+  },
+  {
+    "articleNumber": 24,
+    "slug": "saas-team-creative-agency-partnerships",
+    "imageId": "art24-raci-matrix.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art24-raci-matrix.webp`]**\n- **Placement:** Directly beneath the RACI table\n- **Type:** Clean two-column responsibility diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left card = *Your Team Owns (Product Truth, Priority, Single Approval Voice)*; Center pill = *Shared Milestone Gates*; Right card = *Creative Partner Owns (Research Synthesis, Scripts, Motion, Repurposing, Retro)*.\n- **Alt text:** `\"Responsibility matrix separating internal SaaS marketing team duties from creative partner deliverables\"`"
+  },
+  {
+    "articleNumber": 24,
+    "slug": "saas-team-creative-agency-partnerships",
+    "imageId": "art24-checkpoint-locks.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art24-checkpoint-locks.webp`]**\n- **Placement:** Directly beneath Gate #4\n- **Type:** Four-gate horizontal workflow diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Four locked milestone nodes with padlock icons: *1. Brief Lock → 2. Script Lock → 3. Style Frame Lock → 4. Edit & Sound Lock*, noting *\"Changes after a lock trigger scope/timeline adjustment.\"*\n- **Alt text:** `\"Four-gate video approval workflow illustrating brief, script, style frame, and final edit locks\"`"
+  },
+  {
+    "articleNumber": 25,
+    "slug": "video-content-retainers-vs-one-off-projects",
+    "imageId": "art25-project-vs-retainer.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art25-project-vs-retainer.webp`]**\n- **Placement:** Directly beneath the comparison table\n- **Type:** Split visual diagram\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** Left side = *One-Off Project* as a linear line (*Brief → Script → Motion → Delivery → Done*). Right side = *Monthly Partnership* as a compounding loop (*Research → Plan → Script → Produce → Repurpose → Review → back to Plan*).\n- **Alt text:** `\"Comparison diagram contrasting a linear one-off video project against a continuous monthly content partnership loop\"`"
+  },
+  {
+    "articleNumber": 25,
+    "slug": "video-content-retainers-vs-one-off-projects",
+    "imageId": "art25-start-small-bridge.webp",
+    "spec": "**[IMAGE PLACEHOLDER — `art25-start-small-bridge.webp`]**\n- **Placement:** Directly after Step 3 above\n- **Type:** Two-step transition infographic\n- **Aspect Ratio:** `16:9`\n- **What to communicate:** *Step 1: One Scoped Project (Prove strategic fit, craft, and low-friction collaboration)* → arrow → *Step 2: Monthly Content Partnership (Reuse brand motion system, compound strategy, ongoing repurposing)*.\n- **Alt text:** `\"Two-step engagement diagram showing teams starting with one scoped video project before expanding into a monthly content partnership\"`"
+  }
+]
