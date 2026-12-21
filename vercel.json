@@ -44,6 +44,15 @@
       ]
     },
     {
+      "source": "/(styles|pages)\\.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/insights/(.*)\\.md",
       "headers": [
         {

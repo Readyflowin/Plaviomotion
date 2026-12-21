@@ -162,10 +162,6 @@ html.intro-on .nav { background: transparent; border-color: transparent; -webkit
 .reel-card:hover .reel-frame { transform: translateY(-.6rem); }
 .reel-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 1.2rem; overflow: hidden; background: #1a1a1e; }
 .reel-screen video { width: 100%; height: 100%; object-fit: cover; }
-.rec { position: absolute; left: 1.2rem; top: 1.2rem; display: inline-flex; align-items: center; gap: .6rem; font-size: 1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff;
-  background: rgba(0,0,0,.45); padding: .5rem .9rem; border-radius: .4rem; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.rec i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--orange); animation: blink 1.4s steps(2) infinite; }
-@keyframes blink { 50% { opacity: .2; } }
 .reel-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 4rem 1.6rem 1.3rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   font-size: 1.25rem; font-weight: 500; color: #fff; background: linear-gradient(180deg, transparent, rgba(0,0,0,.55)); opacity: 0; transition: opacity .4s; }
 .reel-cap em { font-style: normal; font-weight: 400; font-size: 1.1rem; color: rgba(255,255,255,.75); }
@@ -613,6 +609,6 @@ html.intro-play:not(.intro-exit) .intro-skip-btn { opacity: 1; pointer-events: a
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .lines .ln > span { transform: none; transition: none; }
-  .marquee-track, .pulses use, .sphere, .beam, .side-mark path, .rec i { animation: none; }
+  .marquee-track, .pulses use, .sphere, .beam, .side-mark path { animation: none; }
   .mirror-list li { color: var(--ink); }
 }

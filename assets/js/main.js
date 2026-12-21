@@ -28,12 +28,18 @@
   } catch { /* storage blocked */ }
 
   /* ------------------------------------------------------------ smooth scroll */
+  // Lenis loads async from its CDN, so this script never waits for it: smooth scroll attaches whenever it arrives.
   let lenis = null;
-  if (window.Lenis && !reduceMotion) {
+  const initLenis = () => {
+    if (lenis || !window.Lenis || reduceMotion) return;
     lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
-  }
+    const menuEl = document.getElementById('mobileMenu');
+    if (root.classList.contains('intro-on') || (menuEl && !menuEl.hidden)) lenis.stop();
+  };
+  initLenis();
+  if (!lenis) { const ls = document.getElementById('lenisJs'); if (ls) ls.addEventListener('load', initLenis, { once: true }); }
   const scrollToY = (target, immediate = false) => {
     const off = -(unit() * 8);
     if (lenis) lenis.scrollTo(target, { immediate, force: true, offset: typeof target === 'number' ? 0 : off });
@@ -72,7 +78,7 @@
   let armed = false;
   const armReveals = () => { if (armed) return; armed = true; $$('[data-reveal]').forEach(el => io.observe(el)); };
 
-  /* ------------------------------------------------------------ INTRO: homepage first-visit per session only, non-trapping */
+  /* ------------------------------------------------------------ INTRO: every homepage load (and reload), non-trapping */
   const intro = $('#intro');
   const introBtn = $('#introSkipBtn');
   if ('scrollRestoration' in history && intro) history.scrollRestoration = 'manual';
@@ -87,10 +93,7 @@
     if (t) scrollToY(t, true);
   };
   const runIntro = () => {
-    let seen = false;
-    try { seen = sessionStorage.getItem('pm_intro') === '1'; } catch { /* ignore */ }
-    if (!intro || !logo || reduceMotion || seen || location.hash) { finishIntro(); return; }
-    try { sessionStorage.setItem('pm_intro', '1'); } catch { /* ignore */ }
+    if (!intro || !logo || reduceMotion || location.hash) { finishIntro(); return; }
     scrollTo(0, 0);
     if (lenis) lenis.stop();
     const r = logo.getBoundingClientRect();
@@ -283,14 +286,14 @@
       stage.classList.add('fading');
       setTimeout(() => {
         stage.poster = `/assets/posters/${name}.webp`;
-        stage.dataset.src = `/assets/video/${name}.mp4`;
+        stage.dataset.src = `/assets/video/preview/${name}.mp4`;
         stage.removeAttribute('src'); bar.style.width = 0;
         if (stageVisible && canAutoplay) { stage.src = stage.dataset.src; stage.play().catch(() => {}); }
         else if (user && !canAutoplay) stage.load();
         stage.classList.remove('fading');
       }, 280);
     };
-    stage.dataset.src = `/assets/video/${projects[0].dataset.video}.mp4`;
+    stage.dataset.src = `/assets/video/preview/${projects[0].dataset.video}.mp4`;
     projects.forEach((li, i) => $('button', li).addEventListener('click', () => { if (i !== cur) selectProject(i, true); }));
     stage.addEventListener('timeupdate', () => { if (stage.duration) bar.style.width = (stage.currentTime / stage.duration * 100) + '%'; });
     stage.addEventListener('ended', () => selectProject((cur + 1) % projects.length));
@@ -312,7 +315,7 @@
     dlg.classList.toggle('vertical', !!vertical);
     const pt = $('#playerTitle'); if (pt) pt.textContent = title || '';
     pv.poster = `/assets/posters/${name}.webp`;
-    pv.src = `/assets/video/${name}.mp4`;
+    pv.src = `/assets/video/full/${name}.mp4`;
     pv.muted = false;
     if (lenis) lenis.stop();
     dlg.showModal();
@@ -522,6 +525,6 @@
   /* ------------------------------------------------------------ go */
   let started = false;
   const start = () => { if (!started) { started = true; runIntro(); } };
-  if (intro && document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]).then(start);
+  if (intro && document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 250))]).then(start);
   else start();
 })();

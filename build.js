@@ -223,6 +223,8 @@ ${author ? `<meta name="author" content="${esc(author)}" />\n` : ''}<link rel="i
 ${alternateMd ? `<link rel="alternate" type="text/markdown" title="Markdown version" href="${esc(alternateMd)}" />\n` : ''}<link rel="preconnect" href="https://api.fontshare.com" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+<link rel="preconnect" href="https://unpkg.com" />
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
 ${isHome ? '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&display=swap" rel="stylesheet" />\n<link rel="preload" as="image" href="/assets/posters/reel.webp" />\n' : ''}<link rel="stylesheet" href="/styles.css?v=${VER['styles.css']}" />
 ${extraCss ? `<link rel="stylesheet" href="/pages.css?v=${VER['pages.css']}" />\n` : ''}<noscript><style>.intro,.intro-skip-btn{display:none}html.intro-on .brand,html.intro-on .nav>*{opacity:1!important;transform:none!important}[data-reveal],.lines .ln>span{opacity:1!important;transform:none!important}html.intro-on body{overflow:auto}</style></noscript>
@@ -284,7 +286,7 @@ function footerHtml() {
     <div class="player-bar"><span id="playerTitle"></span><button type="button" id="playerClose" aria-label="Close player">Close ✕</button></div>
   </div>
 </dialog>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script id="lenisJs" src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" async></script>
 <script src="/assets/js/main.js?v=${VER['assets/js/main.js']}" defer></script>
 </body>
 </html>`;
