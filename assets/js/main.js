@@ -89,6 +89,9 @@
     if (introBtn) introBtn.remove();
     if (lenis) lenis.start();
     armReveals();
+    // Re-check autoplay videos once the intro is gone and again after the hero has slid into place,
+    // so an in-view video never stays idle because its first visibility check ran mid-intro.
+    recheckVideos(); setTimeout(recheckVideos, 1300);
     const t = location.hash && document.getElementById(location.hash.slice(1));
     if (t) scrollToY(t, true);
   };
@@ -116,7 +119,7 @@
       setTimeout(armReveals, 280);
       setTimeout(() => { logo.removeAttribute('style'); finishIntro(); }, 950);
     };
-    const timer = setTimeout(toNav, 1650);
+    const timer = setTimeout(toNav, 2550);
     const skip = () => { clearTimeout(timer); root.classList.add('intro-skip'); setTimeout(toNav, 40); };
     const evs = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
     const cleanup = () => evs.forEach(ev => removeEventListener(ev, skip));
@@ -248,14 +251,26 @@
 
   /* ------------------------------------------------------------ lazy inline videos */
   const load = v => { if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; };
+  // Remember which videos should be playing, so they resume after the tab was in the background
+  // or after the browser refused a play() call (it retries once the video can play).
+  const wantPlay = new Set();
+  const playerOpen = () => { const d = document.getElementById('player'); return !!(d && d.open); };
+  const tryPlay = v => {
+    wantPlay.add(v);
+    if (document.hidden || playerOpen()) return;
+    const p = v.play();
+    if (p) p.catch(() => v.addEventListener('canplay', () => { if (wantPlay.has(v) && !document.hidden && !playerOpen()) v.play().catch(() => {}); }, { once: true }));
+  };
+  const stopPlay = v => { wantPlay.delete(v); if (!v.paused) v.pause(); };
   const vio = new IntersectionObserver(entries => entries.forEach(e => {
     const v = e.target;
     if (e.isIntersecting && e.intersectionRatio >= 0.3) {
       if (!canAutoplay) return;
-      load(v); v.play().catch(() => {});
-    } else if (!v.paused) v.pause();
+      load(v); tryPlay(v);
+    } else stopPlay(v);
   }), { threshold: [0, 0.3, 0.6] });
   $$('video.vid').forEach(v => vio.observe(v));
+  function recheckVideos() { $$('video.vid').forEach(v => { vio.unobserve(v); vio.observe(v); }); }
 
   const dirPair = $('#dirPair');
   if (dirPair) {
@@ -265,8 +280,8 @@
       if (e.isIntersecting && canAutoplay) {
         pair.forEach(load);
         if (!pairStarted) { pairStarted = true; pair.forEach(v => { v.currentTime = 0; }); }
-        pair.forEach(v => v.play().catch(() => {}));
-      } else pair.forEach(v => v.pause());
+        pair.forEach(tryPlay);
+      } else pair.forEach(stopPlay);
     }, { threshold: 0.35 }).observe(dirPair);
     if (pair.length === 2) pair[0].addEventListener('timeupdate', () => {
       const [a, b] = pair;
@@ -288,7 +303,7 @@
         stage.poster = `/assets/posters/${name}.webp`;
         stage.dataset.src = `/assets/video/preview/${name}.mp4`;
         stage.removeAttribute('src'); bar.style.width = 0;
-        if (stageVisible && canAutoplay) { stage.src = stage.dataset.src; stage.play().catch(() => {}); }
+        if (stageVisible && canAutoplay) { stage.src = stage.dataset.src; tryPlay(stage); }
         else if (user && !canAutoplay) stage.load();
         stage.classList.remove('fading');
       }, 280);
@@ -299,7 +314,7 @@
     stage.addEventListener('ended', () => selectProject((cur + 1) % projects.length));
     new IntersectionObserver(([e]) => {
       stageVisible = e.isIntersecting;
-      if (stageVisible && canAutoplay) { load(stage); stage.play().catch(() => {}); } else stage.pause();
+      if (stageVisible && canAutoplay) { load(stage); tryPlay(stage); } else stopPlay(stage);
     }, { threshold: 0.35 }).observe(stage);
     const openCurrent = () => { const li = projects[cur]; openPlayer(li.dataset.video, li.dataset.title + ' (independent concept)'); };
     const ss = $('#stageSound'); if (ss) ss.addEventListener('click', openCurrent);
@@ -325,7 +340,7 @@
     dlg.addEventListener('close', () => {
       pv.pause(); pv.removeAttribute('src'); pv.load();
       if (lenis) lenis.start();
-      pausedByPlayer.splice(0).forEach(v => v.play().catch(() => {}));
+      pausedByPlayer.splice(0).forEach(v => { if (wantPlay.has(v)) tryPlay(v); });
     });
     const pc = $('#playerClose'); if (pc) pc.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -334,7 +349,10 @@
     const b = e.target.closest('[data-watch]');
     if (b) openPlayer(b.dataset.watch, b.dataset.title, b.hasAttribute('data-vertical'));
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) $$('video').forEach(v => v !== pv && v.pause()); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) $$('video').forEach(v => v !== pv && v.pause());
+    else wantPlay.forEach(tryPlay);
+  });
 
   /* ------------------------------------------------------------ booking + contact links from CONFIG */
   if (CONFIG.bookingUrl) $$('[data-book]').forEach(a => {
