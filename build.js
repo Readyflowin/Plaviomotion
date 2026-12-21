@@ -1,6 +1,8 @@
 // Zero-dependency static site builder for Plavio Motion
 // Compiles src/_data + src/content + hardened homepage into an isolated dist/ folder.
-// NEVER touches or copies "Previous work/", server.js, package.json, .git, or dev files into dist/.
+// NEVER touches or copies "Previous work/", scripts/, package.json, .git, or dev files into dist/.
+// The browser script lives at assets/js/main.js (copied with assets/). Do not put app.js, index.js or
+// server.js at the project root: Vercel treats those names as a Node server entrypoint.
 
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +16,15 @@ const PROJECTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/work/pr
 const SERVICES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/services/services.json'), 'utf8'));
 
 const ORIGIN = SITE.canonicalOrigin.replace(/\/$/, '');
+
+// Guard: this is a static site. Root (or src/) files named app/index/server.{js,ts,...} are picked up by
+// Vercel's zero-config backend detection and run as a serverless function, which crashes on `window`.
+for (const dir of ['', 'src']) {
+  const abs = path.join(ROOT, dir);
+  if (!fs.existsSync(abs)) continue;
+  const clash = fs.readdirSync(abs).filter(f => /^(app|index|server)\.(c|m)?(j|t)s$/.test(f));
+  if (clash.length) throw new Error(`Rename ${clash.map(f => path.join(dir, f)).join(', ')}: Vercel would deploy it as a server entrypoint.`);
+}
 const YEAR = 2026;
 const ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex, follow';
@@ -36,7 +47,7 @@ if (!logoSvgMatch) throw new Error('Could not extract .pm-logo SVG from index.ht
 const LOGO_SVG = logoSvgMatch[0];
 
 // Content-hash cache busting for CSS/JS so browsers never keep a stale copy after an edit
-const VER = Object.fromEntries(['styles.css', 'pages.css', 'app.js'].map(f => [f,
+const VER = Object.fromEntries(['styles.css', 'pages.css', 'assets/js/main.js'].map(f => [f,
   require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8)]));
 
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -274,7 +285,7 @@ function footerHtml() {
   </div>
 </dialog>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="/app.js?v=${VER['app.js']}" defer></script>
+<script src="/assets/js/main.js?v=${VER['assets/js/main.js']}" defer></script>
 </body>
 </html>`;
 }
@@ -377,7 +388,7 @@ function copyDir(src, dest) {
 // 1. Clean dist/ & copy ONLY explicit production runtime files (NEVER "Previous work/")
 if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
-['styles.css', 'pages.css', 'app.js', 'favicon.svg'].forEach(f => fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f)));
+['styles.css', 'pages.css', 'favicon.svg'].forEach(f => fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f)));
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
 
 // 2. Build "/" Homepage — preserves exact existing main sections, moves FAQs into static HTML, fixes US spelling + semantics!
@@ -1105,7 +1116,7 @@ const robotsTxt = [
 ].join('\n');
 fs.writeFileSync(path.join(DIST, 'robots.txt'), robotsTxt);
 
-// Markdown copy of every guide at /insights/<slug>.md (clean text for AI tools; noindex + canonical via _headers)
+// Markdown copy of every guide at /insights/<slug>.md (clean text for AI tools; kept out of search results by the X-Robots-Tag rule in vercel.json)
 for (const a of INSIGHTS) {
   const md = `# ${a.h1}\n\n` +
     `> ${a.metaDescription}\n\n` +
@@ -1252,33 +1263,7 @@ fs.writeFileSync(path.join(DIST, 'site.webmanifest'), JSON.stringify({
   icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
 }, null, 2) + '\n');
 
-// Cloudflare Pages headers: security basics, long cache for media, and keep machine copies out of the index
-const mdHeaders = INSIGHTS.map(a => `/insights/${a.slug}.md\n  Content-Type: text/markdown; charset=utf-8\n  X-Robots-Tag: noindex\n  Link: <${absUrl(`/insights/${a.slug}/`)}>; rel="canonical"`).join('\n\n');
-const headersTxt = `/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+// HTTP headers, caching and noindex rules for the Markdown copies live in vercel.json (the site is hosted on Vercel).
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/llms-full.txt
-  X-Robots-Tag: noindex
-
-/thank-you/*
-  X-Robots-Tag: noindex
-
-${mdHeaders}
-
-# Prevent indexing on preview/staging domains (adjust host match if needed)
-https://*.pages.dev/*
-  X-Robots-Tag: noindex, nofollow
-`;
-fs.writeFileSync(path.join(DIST, '_headers'), headersTxt);
-
-
-const redirectsTxt = `# Redirect www to canonical apex host\nhttps://www.${ORIGIN.replace(/^https?:\/\//, '')}/* ${ORIGIN}/:splat 301\n`;
-fs.writeFileSync(path.join(DIST, '_redirects'), redirectsTxt);
 
 console.log(`Built ${builtRoutes.length} routes (${indexableUrls.length} indexable in sitemap.xml, ${videoSitemapEntries.length} in video-sitemap.xml), llms.txt, llms-full.txt, feed.xml and ${INSIGHTS.length} Markdown guides -> ${DIST}`);

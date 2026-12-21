@@ -1,11 +1,13 @@
-// Zero-dependency static server for local development & QA: `npm run dev`
+// Zero-dependency static server for LOCAL development & QA only: `npm run dev`.
+// Not used in production: Vercel serves dist/ as static files (see vercel.json).
 // Serves the compiled isolated dist/ folder with clean URLs, true HTTP 404.html, and Range video seeking.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const distRoot = path.join(__dirname, 'dist');
-const root = fs.existsSync(distRoot) ? distRoot : __dirname;
+const projectRoot = path.join(__dirname, '..');
+const distRoot = path.join(projectRoot, 'dist');
+const root = fs.existsSync(distRoot) ? distRoot : projectRoot;
 const port = Number(process.env.PORT) || 5173;
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
