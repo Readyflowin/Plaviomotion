@@ -43,7 +43,7 @@ Before polishing graphics or scheduling tweets, lock three essentials:
 
 ---
 
-*Note on launch video:* You don't need a custom studio film for a pre-PMF beta—a crisp 90-second founder walkthrough works great early on. When your positioning settles and you're ready for a polished **Tier 1 public launch**, explore our **[product launch video service](/services/product-launch-videos/)** or inspect the **[Cytix independent concept launch film](/work/cytix/)**.
+*Note on launch video:* You don't need a custom studio film for a pre-PMF beta—a crisp 90-second founder walkthrough works great early on. When your positioning settles and you're ready for a polished **Tier 1 public launch**, explore our **[product launch video service](/services/product-launch-videos/)** or inspect the **[Tinybird product film](/work/tinybird/)**.
 
 ---
 

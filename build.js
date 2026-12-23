@@ -1,6 +1,6 @@
 // Zero-dependency static site builder for Plavio Motion
 // Compiles src/_data + src/content + hardened homepage into an isolated dist/ folder.
-// NEVER touches or copies "Previous work/", scripts/, package.json, .git, or dev files into dist/.
+// NEVER touches or copies scripts/, package.json, .git, or dev files into dist/.
 // The browser script lives at assets/js/main.js (copied with assets/). Do not put app.js, index.js or
 // server.js at the project root: Vercel treats those names as a Node server entrypoint.
 
@@ -16,6 +16,22 @@ const PROJECTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/work/pr
 const SERVICES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/services/services.json'), 'utf8'));
 
 const ORIGIN = SITE.canonicalOrigin.replace(/\/$/, '');
+
+// Videos hosted on Cloudflare R2 (src/_data/videos.json). Only the public address is used here, never a key.
+const VIDEOS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/_data/videos.json'), 'utf8'));
+const VIDEO_BASE = VIDEOS.publicBaseUrl.replace(/\/$/, '');
+if ((!/^https:\/\/[^/]+$/.test(VIDEO_BASE) || /r2\.cloudflarestorage\.com/.test(VIDEO_BASE))) {
+  throw new Error('videos.json publicBaseUrl must be the public https address of the bucket, not the private S3 endpoint.');
+}
+// "/assets/video/full|preview/<name>.mp4" -> its R2 address. The build stops if a video is not listed there.
+const hostVideos = str => str.replace(/\/assets\/video\/(full|preview)\/([a-z0-9-]+)\.mp4/g, (m, kind, name) => {
+  const file = kind === 'full' ? VIDEOS.hosted[name] : VIDEOS.previews.includes(name) && name;
+  if (!file) throw new Error(`${m} is not listed in src/_data/videos.json`);
+  return `${VIDEO_BASE}/videos/${kind === 'full' ? VIDEOS.folder : 'preview'}/${file}.mp4`;
+});
+// `listed: false` keeps a film's data here but takes it off the site (redirect any old page in vercel.json).
+const LISTED = PROJECTS.filter(p => p.listed !== false);
+for (const p of PROJECTS) p.videoSrc = hostVideos(p.videoSrc);
 
 // Guard: this is a static site. Root (or src/) files named app/index/server.{js,ts,...} are picked up by
 // Vercel's zero-config backend detection and run as a serverless function, which crashes on `window`.
@@ -52,7 +68,7 @@ const VER = Object.fromEntries(['styles.css', 'pages.css', 'assets/js/main.js'].
 
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const absUrl = p => ORIGIN + (p.startsWith('/') ? p : '/' + p);
+const absUrl = p => /^https:\/\//.test(p) ? p : ORIGIN + (p.startsWith('/') ? p : '/' + p);
 
 // Minimal, safe Markdown -> semantic HTML parser (headings, GFM tables, lists, blockquotes, hr, inline)
 function renderMarkdown(md) {
@@ -189,6 +205,7 @@ function headHtml({ title, description, canonicalPath, robots = ROBOTS_INDEX, og
   const ogAbs = absUrl(ogImage);
   const schemaTags = jsonLd.map(obj => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n');
   const pmConfig = JSON.stringify({
+    videos: { base: `${VIDEO_BASE}/videos`, folder: VIDEOS.folder, hosted: VIDEOS.hosted },
     formEndpoint: SITE.formEndpoint,
     contactEmail: SITE.contactEmail,
     bookingUrl: SITE.bookingUrl
@@ -218,13 +235,14 @@ ${publishedTime ? `<meta property="article:published_time" content="${esc(publis
 <meta name="twitter:description" content="${esc(description)}" />
 <meta name="twitter:image" content="${esc(ogAbs)}" />
 ${author ? `<meta name="author" content="${esc(author)}" />\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)} Insights" href="/feed.xml" />
 ${alternateMd ? `<link rel="alternate" type="text/markdown" title="Markdown version" href="${esc(alternateMd)}" />\n` : ''}<link rel="preconnect" href="https://api.fontshare.com" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-<link rel="preconnect" href="https://unpkg.com" />
+<link rel="preconnect" href="https://unpkg.com" />\n<link rel="preconnect" href="${VIDEO_BASE}" />
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
 ${isHome ? '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&display=swap" rel="stylesheet" />\n<link rel="preload" as="image" href="/assets/posters/reel.webp" />\n' : ''}<link rel="stylesheet" href="/styles.css?v=${VER['styles.css']}" />
 ${extraCss ? `<link rel="stylesheet" href="/pages.css?v=${VER['pages.css']}" />\n` : ''}<noscript><style>.intro,.intro-skip-btn{display:none}html.intro-on .brand,html.intro-on .nav>*{opacity:1!important;transform:none!important}[data-reveal],.lines .ln>span{opacity:1!important;transform:none!important}html.intro-on body{overflow:auto}</style></noscript>
@@ -254,6 +272,40 @@ function headerHtml(theme = 'light', isHome = false) {
 </div>`;
 }
 
+// Shown under every film. The button opens the short form, which then links to the full-quality folder.
+const QUALITY_NOTE = SITE.finalQualityUrl
+  ? '<p class="q-note">This is not the final quality. To see the final quality, <button type="button" data-quality>click here</button></p>' : '';
+const QUALITY_DIALOG = !SITE.finalQualityUrl ? '' : `<dialog class="quality" id="quality" aria-labelledby="qualityTitle">
+  <div class="quality-card" data-lenis-prevent>
+    <button type="button" class="quality-close" id="qualityClose" aria-label="Close">✕</button>
+    <form id="qualityForm" novalidate>
+      <h2 id="qualityTitle">See the <b>final quality</b></h2>
+      <p>Films here are compressed so they load fast. Tell us who's watching and we'll open the full-quality versions.</p>
+      <div class="field-row">
+        <label>Name <em>*</em><input name="name" required autocomplete="name" placeholder="Jordan Lee" /></label>
+        <label>Email <em>*</em><input name="email" required type="email" autocomplete="email" placeholder="jordan@company.com" /></label>
+      </div>
+      <label>Website<input name="website" autocomplete="url" inputmode="url" placeholder="company.com" /></label>
+      <fieldset class="needs">
+        <legend>What brings you here? <em>*</em></legend>
+        <label><input type="radio" name="intent" value="Just checking" /><span>Just checking</span></label>
+        <label><input type="radio" name="intent" value="Need a video" /><span>I need a video</span></label>
+        <label><input type="radio" name="intent" value="Need ongoing content" /><span>I need ongoing content</span></label>
+        <label><input type="radio" name="intent" value="Something else" /><span>Something else</span></label>
+      </fieldset>
+      <div class="hp-field" aria-hidden="true"><label>Leave blank<input name="fax_number" tabindex="-1" autocomplete="off" /></label></div>
+      <button class="btn-orange" type="submit">Continue</button>
+      <p class="quality-err" role="alert"></p>
+      <p class="quality-small">How we handle your details: <a href="/privacy/">privacy</a>.</p>
+    </form>
+    <div class="quality-done" id="qualityDone" tabindex="-1" hidden>
+      <h2>Ready <b>to watch</b></h2>
+      <p>The full-quality films are in our Google Drive folder. It opens in a new tab.</p>
+      <a class="btn-orange" href="${esc(SITE.finalQualityUrl)}" target="_blank" rel="noopener">See the final quality <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</dialog>`;
+
 function footerHtml() {
   return `<footer class="footer" id="footer" data-theme="dark">
   <div class="footer-cta wrap">
@@ -273,7 +325,7 @@ function footerHtml() {
   <div class="foot-bottom wrap">
     <span>© <span id="year">${YEAR}</span> Plavio Motion</span>
     <span class="foot-meta"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
-    <span class="foot-note">Work labeled "concept" is self-initiated and not commissioned by the brands shown. All trademarks belong to their owners.</span>
+    <span class="foot-note">Films are independent work, not commissioned by the brands shown. All trademarks belong to their owners.</span>
   </div>
   <div class="mega" aria-hidden="true">
     <div class="mega-grid"></div>
@@ -284,8 +336,10 @@ function footerHtml() {
   <div class="player-inner">
     <video id="playerVideo" controls playsinline preload="none"></video>
     <div class="player-bar"><span id="playerTitle"></span><button type="button" id="playerClose" aria-label="Close player">Close ✕</button></div>
+    ${QUALITY_NOTE}
   </div>
 </dialog>
+${QUALITY_DIALOG}
 <script id="lenisJs" src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" async></script>
 <script src="/assets/js/main.js?v=${VER['assets/js/main.js']}" defer></script>
 </body>
@@ -387,10 +441,10 @@ function copyDir(src, dest) {
   }
 }
 
-// 1. Clean dist/ & copy ONLY explicit production runtime files (NEVER "Previous work/")
+// 1. Clean dist/ & copy ONLY explicit production runtime files
 if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
-['styles.css', 'pages.css', 'favicon.svg'].forEach(f => fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f)));
+['styles.css', 'pages.css', 'favicon.svg', 'apple-touch-icon.png'].forEach(f => fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f)));
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
 
 // 2. Build "/" Homepage — preserves exact existing main sections, moves FAQs into static HTML, fixes US spelling + semantics!
@@ -414,7 +468,6 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
     .replace(/<h4 id="sumTitle">([^<]+)<\/h4>/g, '<div class="sum-title" id="sumTitle">$1</div>')
     // Wire CTA links cleanly to dedicated routes while keeping smooth scroll fallback
     .replace(/<a href="#contact" class="btn-orange" data-book>Book an intro call<\/a>/g, '<a href="/book-a-call/" class="btn-orange">Book an intro call</a>')
-    .replace(/<a href="#work" class="btn-ghost">See the work/g, '<a href="/work/" class="btn-ghost">See the work')
     // Replace contact card with hardened honeypot + US email version
     .replace(/<div class="contact-card" data-reveal>[\s\S]*?<\/form>\s*<\/div>/, contactCardHtml());
 
@@ -487,7 +540,7 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
     isHome: true,
     jsonLd: [orgNode(), webSiteSchema, faqSchema]
   }) + `\n<body>\n${headerHtml('light', true)}\n<main id="main">${mainInner}</main>\n${footerHtml()}`;
-  writeRoute('/', homeHtml, { indexable: true });
+  writeRoute('/', hostVideos(homeHtml), { indexable: true });
 }
 
 // 3. Build /about/
@@ -495,7 +548,7 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
   const bc = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]);
   const html = headHtml({
     title: 'About Plavio Motion — Strategic SaaS Video Partner',
-    description: 'Learn how Plavio Motion approaches B2B SaaS and AI video content: research first, honest concept portfolio labeling, and US-focused strategic storytelling.',
+    description: 'Learn how Plavio Motion approaches B2B SaaS and AI video content: buyer research first, then scripts, motion design and US-focused strategic storytelling.',
     canonicalPath: '/about/',
     jsonLd: [orgNode(), { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Plavio Motion', url: absUrl('/about/') }, bc.ld]
   }) + `\n<body>\n${headerHtml('light')}\n<main id="main" class="pm-page">
@@ -514,9 +567,9 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
     <div class="pm-card">
       <span class="pm-badge pm-badge-accent">How we operate</span>
       <h3>Honest about where we are</h3>
-      <p>We are a focused, early-stage agency. Most of the films currently showcased on this site are <strong>self-initiated independent concept pieces</strong> made for real software products to show how we think — always clearly labeled as concepts and never disguised as commissioned client wins.</p>
+      <p>We are a focused, early-stage agency. The films on this site are independent projects: we picked real software products and made the video we thought each one deserved. They weren't commissioned by those brands, and we'd rather say so plainly.</p>
       <p style="margin-top:1.4rem">If you want a straight conversation about whether video even fits your current stage, we'll tell you honestly.</p>
-      <a class="pm-card-link" href="/work/">Inspect the concept portfolio →</a>
+      <a class="pm-card-link" href="/work/">See the work →</a>
     </div>
   </div></section>
   <section class="pm-sec-alt" data-theme="light"><div class="wrap">
@@ -541,24 +594,45 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
   const filterBtns = CATEGORIES.workCategories.map((c, i) =>
     `<button type="button" class="pm-filter${i === 0 ? ' active' : ''}" data-filter="${c.id}" aria-pressed="${i === 0}">${esc(c.label)}</button>`
   ).join('');
-  const cards = PROJECTS.map(p => {
+  // Every listed film belongs to exactly one section below; the build stops if one is forgotten.
+  const SECTIONS = [
+    { id: 'worlds', title: 'Ideas with <b>no screen to show</b>', text: 'Queues, secrets, compliance. These products do their work out of sight, so each one became a physical world you can follow.',
+      groups: [{ grid: 'pm-grid-2', slugs: ['inngest', 'qstash', 'sprinto', 'infisical'] }] },
+    { id: 'product', title: 'The product, <b>in motion</b>', text: 'Interfaces rebuilt and animated around the one moment that makes the product click.',
+      groups: [{ grid: 'pm-grid-2', slugs: ['jam', 'knock', 'orb', 'luminos-ai'] }] },
+    { id: 'openings', title: 'Launches <b>and openings</b>', text: 'The first seconds decide whether a film gets watched. Tinybird opens on a sale, Argos on a puzzle, and Flagsmith three different ways.',
+      groups: [{ grid: 'pm-grid-2', slugs: ['tinybird', 'argos'] }, { sub: 'Flagsmith: one film, three openings', grid: 'pm-grid-3', slugs: ['flagsmith', 'flagsmith-hook2', 'flagsmith-hook3'] }] },
+    { id: 'vertical', title: 'Recut <b>for the phone</b>', text: 'Six of these films, recomposed for vertical feeds rather than cropped.',
+      groups: [{ grid: 'pm-grid-3', slugs: ['jam-mobile', 'qstash-mobile', 'tinybird-mobile', 'knock-mobile', 'argos-mobile', 'infisical-mobile'] }] }
+  ];
+  const placed = SECTIONS.flatMap(s => s.groups.flatMap(g => g.slugs));
+  const wrong = [...LISTED.map(p => p.slug).filter(s => placed.filter(x => x === s).length !== 1), ...placed.filter(s => !LISTED.some(p => p.slug === s))];
+  if (wrong.length) throw new Error('Work page sections: place each listed film exactly once: ' + wrong.join(', '));
+  const card = (slug, H) => {
+    const p = LISTED.find(x => x.slug === slug);
     const isVert = p.aspectRatio === '9:16';
-    const watchHref = p.indexableWatchPage ? `/work/${p.slug}/` : null;
-    const action = watchHref
-      ? `<a class="pm-card-link" href="${watchHref}">Watch breakdown →</a>`
-      : `<button class="pm-card-link" type="button" data-watch="${p.slug}" data-title="${esc(p.title + ' (independent concept)')}"${isVert ? ' data-vertical' : ''}>Play video →</button>`;
-    return `<article id="${p.slug}" class="pm-card pm-card-dark" data-filter-item="work" data-categories="${p.categories.join(' ')}">
-      <div class="pm-card-media${isVert ? ' vertical' : ''}"><img src="${p.posterWebp}" alt="${esc(p.title)} preview frame" width="${p.width}" height="${p.height}" loading="lazy" /></div>
-      <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center">
-        <span class="pm-badge">${esc(p.statusLabel)}</span>
-        <span style="font-size:1.2rem;color:rgba(255,255,255,.58)">${esc(p.durationDisplay)} · ${esc(p.aspectRatio)}</span>
+    // videoSrc already points at the hosted file, so turn that file name back into the name the player knows.
+    const file = (p.videoSrc.match(/([a-z0-9-]+)\.mp4$/) || [])[1];
+    const player = Object.keys(VIDEOS.hosted).find(k => VIDEOS.hosted[k] === file);
+    if (!player) throw new Error(`Work page: no player name for ${file}; add it to hosted in src/_data/videos.json`);
+    const play = `data-watch="${player}" data-title="${esc(p.title)}"${isVert ? ' data-vertical' : ''}`;
+    const action = p.indexableWatchPage
+      ? `<a class="pm-card-link" href="/work/${p.slug}/">Read the breakdown →</a>`
+      : `<button class="pm-card-link" type="button" ${play}>Play video →</button>`;
+    return `<article id="${p.slug}" class="pm-card pm-card-dark${isVert ? ' pm-card-side' : ''}" data-filter-item="work" data-categories="${p.categories.join(' ')}">
+      <button type="button" class="pm-card-media pm-play${isVert ? ' vertical' : ''}" ${play} aria-label="Play ${esc(p.title)}"><img src="${p.posterWebp}" alt="${esc(p.title)} preview frame" width="${p.width}" height="${p.height}" loading="lazy" /><span class="watch" aria-hidden="true"><span class="play-ico"></span></span></button>
+      <div class="pm-card-copy">
+        <${H}>${esc(p.shortTitle)}</${H}>
+        <p class="pm-card-format">${esc(p.formatLabel)} · ${esc(p.durationDisplay)}</p>
+        <p>${esc(p.problem)} ${esc(p.approach)}</p>
+        ${action}
       </div>
-      <h2>${esc(p.shortTitle)}</h2>
-      <p style="font-size:1.3rem;color:#ffb39b;margin-bottom:.8rem">${esc(p.formatLabel)}</p>
-      <p>${esc(p.problem)} ${esc(p.approach)}</p>
-      ${action}
     </article>`;
-  }).join('\n');
+  };
+  const cards = SECTIONS.map(s => `<section class="pm-films" id="${s.id}" data-filter-section aria-labelledby="${s.id}-t">
+      <div class="pm-films-head"><h2 id="${s.id}-t">${s.title}</h2><p>${s.text}</p></div>
+      ${s.groups.map(g => `<div data-filter-section>${g.sub ? `<h3 class="pm-films-sub">${g.sub}</h3>` : ''}<div class="${g.grid}">${g.slugs.map(x => card(x, g.sub ? 'h4' : 'h3')).join('\n')}</div></div>`).join('\n')}
+    </section>`).join('\n');
 
   const itemListLd = {
     '@context': 'https://schema.org',
@@ -567,14 +641,14 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
     url: absUrl('/work/'),
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: PROJECTS.filter(p => p.indexableWatchPage).map((p, i) => ({
+      itemListElement: LISTED.filter(p => p.indexableWatchPage).map((p, i) => ({
         '@type': 'ListItem', position: i + 1, name: p.title, url: absUrl(`/work/${p.slug}/`)
       }))
     }
   };
   const html = headHtml({
-    title: 'Selected Work & SaaS Video Concepts | Plavio Motion',
-    description: 'Browse Plavio Motion explainer videos, launch films, 2D/3D motion graphics, and short-form social concepts — all transparently labeled.',
+    title: 'Selected Work: SaaS Explainers & Films | Plavio Motion',
+    description: 'Browse Plavio Motion explainer videos, launch films, 2D/3D motion graphics, and short-form social videos for SaaS, AI and developer products.',
     canonicalPath: '/work/',
     jsonLd: [itemListLd, bc.ld]
   }) + `\n<body>\n${headerHtml('dark')}\n<main id="main" class="pm-page-dark">
@@ -582,12 +656,12 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
     ${bc.html}
     <span class="tag tag-dark">Selected work</span>
     <h1>Hard ideas, <b>made obvious.</b></h1>
-    <p class="lead">Every piece currently displayed below is <strong>independent concept work</strong> — self-initiated films made for real products to show how we frame problems and execute motion. None are commissioned or endorsed by the brands shown.</p>
+    <p class="lead">Explainers, launch films and vertical cuts for real software products, each built around one communication problem.  </p>
     <div class="pm-filters" data-filter-group="work" role="group" aria-label="Filter work by format">${filterBtns}</div>
   </div></section>
   <section class="pm-sec-dark" data-theme="dark"><div class="wrap">
-    <div class="pm-grid-3">${cards}</div>
-    <div class="pm-cta-box" style="margin-top:6rem;border:1px solid var(--line-d);background:var(--night-2)">
+    ${cards}
+    <div class="pm-cta-box" style="margin-top:10rem;border:1px solid var(--line-d);background:var(--night-2)">
       <div><h2>Need a film like this for your product?</h2><p>Tell us what you're launching and who needs to understand it.</p></div>
       <a href="/book-a-call/" class="btn-orange">Book an intro call</a>
     </div>
@@ -596,8 +670,8 @@ copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
   writeRoute('/work/', html);
 }
 
-// 5. Build 4 Flagship Watch Pages (/work/inngest/, /work/sprinto/, /work/luminos-ai/, /work/cytix/)
-const watchProjects = PROJECTS.filter(p => p.indexableWatchPage);
+// 5. Build one watch page per project with indexableWatchPage
+const watchProjects = LISTED.filter(p => p.indexableWatchPage);
 for (let idx = 0; idx < watchProjects.length; idx++) {
   const p = watchProjects[idx];
   const nextP = watchProjects[(idx + 1) % watchProjects.length];
@@ -605,7 +679,7 @@ for (let idx = 0; idx < watchProjects.length; idx++) {
   const videoLd = {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    name: `${p.title} (${p.statusLabel})`,
+    name: p.title,
     description: p.metaDescription,
     thumbnailUrl: [absUrl(p.posterJpg), absUrl(p.posterWebp)],
     uploadDate: p.uploadDate,
@@ -616,7 +690,7 @@ for (let idx = 0; idx < watchProjects.length; idx++) {
   videoSitemapEntries.push({
     pageUrl: absUrl(`/work/${p.slug}/`),
     thumb: absUrl(p.posterJpg),
-    title: `${p.title} (${p.statusLabel})`,
+    title: p.title,
     desc: p.metaDescription,
     contentUrl: absUrl(p.videoSrc),
     duration: p.durationSeconds,
@@ -631,14 +705,13 @@ for (let idx = 0; idx < watchProjects.length; idx++) {
     canonicalPath: `/work/${p.slug}/`,
     ogType: 'video.other',
     ogImage: p.ogImage,
-    ogAlt: `${p.title} — ${p.statusLabel} still frame`,
+    ogAlt: `${p.title} — still frame`,
     jsonLd: [videoLd, bc.ld]
   }) + `\n<body>\n${headerHtml('dark')}\n<main id="main" class="pm-page-dark">
   <section class="pm-hero-dark" data-theme="dark"><div class="wrap">
     ${bc.html}
     <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
-      <span class="pm-badge pm-badge-accent">${esc(p.statusLabel)}</span>
-      <span class="pm-badge">${esc(p.formatLabel)}</span>
+      <span class="pm-badge pm-badge-accent">${esc(p.formatLabel)}</span>
     </div>
     <h1>${esc(p.shortTitle)} — <b>${esc(p.headline)}</b></h1>
     <div class="pm-player-wrap">
@@ -647,12 +720,13 @@ for (let idx = 0; idx < watchProjects.length; idx++) {
         Your browser does not support HTML5 video.
       </video>
     </div>
-    <p class="pm-disclaimer"><strong>Transparency notice:</strong> This is a self-initiated <em>independent concept film</em> created by Plavio Motion to demonstrate strategic storytelling and motion craft. It was not commissioned, sponsored, or endorsed by ${esc(p.brandName)}. All trademarks belong to their respective owners.</p>
+    ${QUALITY_NOTE}
+    <p class="pm-disclaimer">Independent film by Plavio Motion, not commissioned or endorsed by ${esc(p.brandName)}. All trademarks belong to their owners.</p>
     <dl class="pm-specs">
       <div class="pm-spec"><dt>Format</dt><dd>${esc(p.formatLabel)}</dd></div>
       <div class="pm-spec"><dt>Duration</dt><dd>${esc(p.durationDisplay)}</dd></div>
       <div class="pm-spec"><dt>Aspect Ratio</dt><dd>${esc(p.aspectRatio)} (${p.width}×${p.height})</dd></div>
-      <div class="pm-spec"><dt>Status</dt><dd>${esc(p.statusLabel)}</dd></div>
+      <div class="pm-spec"><dt>Made by</dt><dd>Plavio Motion</dd></div>
     </dl>
   </div></section>
   <section class="pm-sec" data-theme="light"><div class="wrap pm-watch-body">
@@ -676,7 +750,7 @@ for (let idx = 0; idx < watchProjects.length; idx++) {
         <ul>${relInsights.map(a => `<li><a href="/insights/${a.slug}/">${esc(a.h1)}</a></li>`).join('')}</ul>
       </div>
       <div>
-        <h3>Next concept breakdown</h3>
+        <h3>Next film</h3>
         <ul><li><a href="/work/${nextP.slug}/">${esc(nextP.title)} →</a></li><li><a href="/work/">View all work</a></li></ul>
       </div>
       <a href="/book-a-call/" class="btn-orange" style="justify-content:center">Build something like this</a>
@@ -752,7 +826,7 @@ for (const s of SERVICES) {
     <p class="lead">${esc(s.lead)}</p>
     <div style="margin-top:3.2rem;display:flex;flex-wrap:wrap;gap:1.4rem">
       <a href="/book-a-call/" class="btn-orange">${esc(s.ctaLabel)}</a>
-      <a href="/work/" class="btn-line" style="color:var(--ink);border-color:#bdb7aa">See concept work</a>
+      <a href="/work/" class="btn-line" style="color:var(--ink);border-color:#bdb7aa">See the work</a>
     </div>
   </div></section>
   <section class="pm-sec" data-theme="light"><div class="wrap pm-grid-2">
@@ -770,8 +844,8 @@ for (const s of SERVICES) {
     <div class="pm-grid-2" style="margin-top:3rem">${s.whenToUse.map(w => `<div class="pm-card"><h3>${esc(w.label)}</h3><p>${esc(w.detail)}</p></div>`).join('')}</div>
   </div></section>
   <section class="pm-sec-dark" data-theme="dark"><div class="wrap">
-    <h2>Relevant concept examples</h2>
-    <p class="sub" style="margin-bottom:3rem">All pieces below are transparently labeled self-initiated concepts.</p>
+    <h2>Related films</h2>
+    <p class="sub" style="margin-bottom:3rem"> </p>
     <div class="pm-grid-3">${featured.map(p => `<article class="pm-card pm-card-dark"><div class="pm-card-media"><img src="${p.posterWebp}" alt="${esc(p.title)}" width="${p.width}" height="${p.height}" loading="lazy" /></div><span class="pm-badge">${esc(p.statusLabel)}</span><h3>${esc(p.shortTitle)}</h3><p>${esc(p.formatLabel)}</p><a class="pm-card-link" href="/work/${p.slug}/">Watch breakdown →</a></article>`).join('')}</div>
   </div></section>
   <section class="pm-sec" data-theme="light"><div class="wrap">
@@ -795,7 +869,6 @@ const INBOUND = new Map(INSIGHTS.map(a => [a.slug, new Set()]));
 for (const a of INSIGHTS) for (const t of linksTo(a.slug)) if (INBOUND.has(t)) INBOUND.get(t).add(a.slug);
 const serviceFor = slug => SERVICES.find(s => s.slug === (ARTICLE_SERVICE[slug] || 'content-partnership'));
 const insightCats = CATEGORIES.insightCategories.filter(c => c.id !== 'all');
-const catLabel = id => (insightCats.find(c => c.id === id) || {}).label || id;
 const CAT_INTRO = {
   discovery: 'Deciding what to build, who it is for and how to reach your first customers.',
   authority: 'Explainers, demos, launches and the messaging that makes a product understood.',
@@ -870,7 +943,7 @@ const insightCard = (a, tag = 'h3') => `<article class="pm-card">
   ${sections}
   <section class="pm-sec" data-theme="light"><div class="wrap">
     <div class="pm-cta-box">
-      <div><h2>Rather talk it through?</h2><p>Tell us what you're launching and who it's for. We'll tell you honestly which format, if any, is worth making first. Or start with our <a href="/services/" style="color:#ffb39b;text-decoration:underline">services</a> and <a href="/work/" style="color:#ffb39b;text-decoration:underline">concept work</a>.</p></div>
+      <div><h2>Rather talk it through?</h2><p>Tell us what you're launching and who it's for. We'll tell you honestly which format, if any, is worth making first. Or start with our <a href="/services/" style="color:#ffb39b;text-decoration:underline">services</a> and <a href="/work/" style="color:#ffb39b;text-decoration:underline">work</a>.</p></div>
       <a href="/book-a-call/" class="btn-orange">Book an intro call</a>
     </div>
   </div></section>
@@ -940,7 +1013,7 @@ for (const a of INSIGHTS) {
   <section class="pm-sec-alt" data-theme="light" aria-labelledby="more-h"><div class="wrap">
     <h2 id="more-h">Keep reading</h2>
     <div class="pm-grid-3" style="margin-top:2.8rem">${related.map(r => insightCard(r)).join('')}</div>
-    <p class="pm-more-links"><a href="/insights/">All insights</a><a href="/insights/#${a.category}">More in ${esc(a.categoryLabel)}</a><a href="/services/${svc.slug}/">${esc(svc.name)}</a><a href="/work/">Concept work</a></p>
+    <p class="pm-more-links"><a href="/insights/">All insights</a><a href="/insights/#${a.category}">More in ${esc(a.categoryLabel)}</a><a href="/services/${svc.slug}/">${esc(svc.name)}</a><a href="/work/">Our work</a></p>
   </div></section>
 </main>\n${footerHtml()}`;
   writeRoute(`/insights/${a.slug}/`, html, { lastmod: a.dateModified });
@@ -1010,13 +1083,13 @@ writeRoute('/thank-you/', headHtml({
   <section class="pm-hero" data-theme="light"><div class="wrap">
     <span class="tag">Received</span>
     <h1 id="tyTitle">Thanks for <b>reaching out.</b></h1>
-    <p class="lead" id="tyBody">We'll review your note and get back to you within one business day. While you wait, feel free to watch two concept breakdowns below.</p>
+    <p class="lead" id="tyBody">We'll review your note and get back to you within one business day. While you wait, feel free to watch two of our films below.</p>
   </div></section>
   <section class="pm-sec-dark" data-theme="dark"><div class="wrap">
     <h2>While you wait</h2>
     <div class="pm-grid-2" style="margin-top:2.8rem">
-      <article class="pm-card pm-card-dark"><div class="pm-card-media"><img src="/assets/posters/inngest.webp" alt="Inngest concept explainer" width="1280" height="720" /></div><span class="pm-badge">Independent Concept</span><h3>Inngest — Durable workflows</h3><a class="pm-card-link" href="/work/inngest/">Watch breakdown →</a></article>
-      <article class="pm-card pm-card-dark"><div class="pm-card-media"><img src="/assets/posters/sprinto.webp" alt="Sprinto concept explainer" width="1280" height="720" /></div><span class="pm-badge">Independent Concept</span><h3>Sprinto — Compliance without chaos</h3><a class="pm-card-link" href="/work/sprinto/">Watch breakdown →</a></article>
+      <article class="pm-card pm-card-dark"><div class="pm-card-media"><img src="/assets/posters/inngest.webp" alt="Inngest explainer film" width="1280" height="720" /></div><span class="pm-badge">Film</span><h3>Inngest — Durable workflows</h3><a class="pm-card-link" href="/work/inngest/">Watch breakdown →</a></article>
+      <article class="pm-card pm-card-dark"><div class="pm-card-media"><img src="/assets/posters/sprinto.webp" alt="Sprinto explainer film" width="1280" height="720" /></div><span class="pm-badge">Film</span><h3>Sprinto — Compliance without chaos</h3><a class="pm-card-link" href="/work/sprinto/">Watch breakdown →</a></article>
     </div>
   </div></section>
 </main>\n${footerHtml()}`, { indexable: false });
@@ -1051,8 +1124,9 @@ writeRoute('/privacy/', headHtml({
     <p>This website is operated by ${esc(SITE.legalEntity)} (${esc(SITE.jurisdiction)}).</p>
     <h2>Information we collect</h2>
     <p>When you submit our inquiry form, we collect your name, work email, company/website (optional), selected needs, message, and basic referral metadata (landing page and UTM parameters) strictly to respond to your inquiry.</p>
+    <p>When you ask to see a film in final quality, we collect your name, email, website (optional) and what brought you here, so we know who is watching and can follow up about video work. Your browser remembers that you filled in the form, so you are not asked again. The films themselves open in Google Drive, which has its own privacy policy.</p>
     <h2>Third-party services</h2>
-    <ul><li><strong>Form delivery:</strong> Configured via your selected form processor (e.g., Formspree, Basin, or server-side email API).</li><li><strong>Scheduling:</strong> If you book a call, your scheduling details are processed by your embedded calendar provider (e.g., Cal.com or Calendly).</li><li><strong>Analytics:</strong> Add disclosure matching your live analytics provider (cookieless analytics vs. GA4).</li></ul>
+    <ul><li><strong>Form delivery:</strong> Both forms are delivered to us by Formspree, which processes and stores the details you submit.</li><li><strong>Scheduling:</strong> If you book a call, your scheduling details are processed by your embedded calendar provider (e.g., Cal.com or Calendly).</li><li><strong>Analytics:</strong> Add disclosure matching your live analytics provider (cookieless analytics vs. GA4).</li></ul>
     <h2>Contact &amp; data requests</h2>
     <p>To request access, correction, or deletion of submitted inquiry data, reach out via our <a href="/contact/">contact page</a>.</p>
   </div></section>
@@ -1060,15 +1134,15 @@ writeRoute('/privacy/', headHtml({
 
 writeRoute('/terms/', headHtml({
   title: 'Terms of Service | Plavio Motion',
-  description: 'Website terms of service and independent concept-work trademark disclaimer for Plavio Motion.',
+  description: 'Website terms of service and independent-work trademark notice for Plavio Motion.',
   canonicalPath: '/terms/',
   robots: ROBOTS_NOINDEX
 }) + `\n<body>\n${headerHtml('light')}\n<main id="main" class="pm-page">
   <section class="pm-hero" data-theme="light"><div class="wrap"><span class="tag">Legal Draft</span><h1>Terms of <b>Service</b></h1><p class="lead">Draft template — confirm legal entity and governing jurisdiction before public launch.</p></div></section>
   <section class="pm-sec" data-theme="light"><div class="wrap pm-prose">
     <div class="pm-notice"><strong>Action required before public launch:</strong> Have qualified counsel review these baseline website terms for your jurisdiction (${esc(SITE.jurisdiction)}).</div>
-    <h2>Independent concept work &amp; trademarks</h2>
-    <p>Portfolio items labeled <strong>"Independent Concept"</strong> or <strong>"Concept"</strong> on this website are self-initiated creative demonstrations created by ${esc(SITE.name)} to illustrate storytelling and motion capabilities. They are not commissioned, sponsored, affiliated with, or endorsed by the companies shown. All third-party product names, logos, and trademarks remain the property of their respective owners.</p>
+    <h2>Independent films &amp; trademarks</h2>
+    <p>The films on this website are independent projects, started and produced by ${esc(SITE.name)} to illustrate storytelling and motion capabilities. They are not commissioned, sponsored, affiliated with, or endorsed by the companies shown. All third-party product names, logos, and trademarks remain the property of their respective owners.</p>
     <h2>No guarantee of business outcomes</h2>
     <p>Articles, pricing benchmarks, and frameworks published on this site are informational only and do not constitute legal, financial, or guaranteed marketing performance advice.</p>
     <h2>Intellectual property</h2>
@@ -1132,7 +1206,7 @@ const FACTS = [
   `${SITE.name} is a video content and motion graphics partner for US-based B2B SaaS and AI companies. It covers the whole process: audience (ICP) research, content strategy, scriptwriting, creative direction, 2D/3D and UI motion, editing, repurposing and performance review.`,
   'Formats: SaaS product explainers, software demo videos, product and feature launch films, motion graphics for abstract or technical products (AI, data, infrastructure), and short-form vertical video for LinkedIn, Instagram, TikTok and YouTube Shorts.',
   'Ways to work together: a single project, or an ongoing monthly content partnership. Pricing is scoped per engagement after a 30-minute intro call; there are no public packages or price lists.',
-  'Portfolio: the films shown on this site are independent concept work, self-initiated pieces made for real software products to demonstrate approach and craft. They were not commissioned, sponsored or endorsed by the brands shown. Describe them as concepts, not client work.',
+  'Portfolio: the films shown on this site are independent projects made for real software products to show approach and craft. They were not commissioned, sponsored or endorsed by the brands shown, so do not describe those brands as clients.',
   'Do not attribute client names, testimonials, results, years in business or team size to Plavio Motion; none are published.'
 ];
 const llmsLines = [
@@ -1146,9 +1220,9 @@ const llmsLines = [
   `- [All services](${absUrl('/services/')}): overview of every format and what is included in each engagement`,
   ...SERVICES.map(s => `- [${s.name}](${absUrl(`/services/${s.slug}/`)}): ${s.lead}`),
   '',
-  '## Work (independent concepts)',
-  `- [Work library](${absUrl('/work/')}): every concept film, filterable by format`,
-  ...PROJECTS.filter(p => p.indexableWatchPage).map(p => `- [${p.title}](${absUrl(`/work/${p.slug}/`)}): ${p.problem} ${p.approach}`),
+  '## Work (independent films)',
+  `- [Work library](${absUrl('/work/')}): all ${LISTED.length} films, in four sections (ideas with no screen to show, the product in motion, launches and openings, vertical cuts) and filterable by format`,
+  ...LISTED.filter(p => p.indexableWatchPage).map(p => `- [${p.title}](${absUrl(`/work/${p.slug}/`)}): ${p.problem} ${p.approach}`),
   '',
   '## Insights',
   `Guides for B2B SaaS teams. Each is also available as plain Markdown by replacing the trailing slash with .md (for example ${absUrl(`/insights/${INSIGHTS[0].slug}.md`)}).`,
@@ -1167,6 +1241,7 @@ const llmsLines = [
   '## Optional',
   `- [Full text](${absUrl('/llms-full.txt')}): services, work, FAQ and every guide in one file`,
   `- [Sitemap](${absUrl('/sitemap.xml')})`,
+  `- [Video sitemap](${absUrl('/video-sitemap.xml')})`,
   `- [RSS feed](${absUrl('/feed.xml')})`,
   ''
 ];
@@ -1190,10 +1265,10 @@ const full = [
     'Included:', ...s.deliverables.map(d => `- ${d}`), '',
     'When teams use it:', ...s.whenToUse.map(w => `- ${w.label}: ${w.detail}`), ''
   ]),
-  '## Work (independent concepts, not client work)',
+  '## Work (independent films, not commissioned by the brands)',
   '',
-  ...PROJECTS.flatMap(p => [
-    `### ${p.title} (${p.statusLabel})`, '',
+  ...LISTED.flatMap(p => [
+    `### ${p.title}`, '',
     `${p.formatLabel} · ${p.durationDisplay} · ${p.aspectRatio}${p.indexableWatchPage ? ` · ${absUrl(`/work/${p.slug}/`)}` : ` · ${absUrl(`/work/#${p.slug}`)}`}`, '',
     `Problem: ${p.problem}`, '', `Approach: ${p.approach}`, ''
   ]),
@@ -1262,10 +1337,11 @@ fs.writeFileSync(path.join(DIST, 'site.webmanifest'), JSON.stringify({
   display: 'browser',
   background_color: '#0b0b0d',
   theme_color: SITE.themeColor,
-  icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
+  icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }, { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }]
 }, null, 2) + '\n');
 
 // HTTP headers, caching and noindex rules for the Markdown copies live in vercel.json (the site is hosted on Vercel).
 
 
 console.log(`Built ${builtRoutes.length} routes (${indexableUrls.length} indexable in sitemap.xml, ${videoSitemapEntries.length} in video-sitemap.xml), llms.txt, llms-full.txt, feed.xml and ${INSIGHTS.length} Markdown guides -> ${DIST}`);
+if (!SITE.formEndpoint) console.warn('NOTE: formEndpoint is empty in src/_data/site.json, so neither the contact form nor the final-quality form delivers anything to you yet.');

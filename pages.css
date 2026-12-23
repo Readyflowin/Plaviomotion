@@ -19,7 +19,6 @@
 .pm-hero-dark .pm-badge { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22); color: #f0ede7; }
 .pm-badge-accent { background: rgba(255,91,46,.12); border-color: rgba(184,55,18,.3); color: #b83712; }
 .pm-hero-dark .pm-badge-accent { background: rgba(255,91,46,.16); border-color: rgba(255,122,80,.4); color: #ffb39b; }
-.pm-badge-client { background: rgba(34,139,84,.12); border-color: rgba(34,139,84,.35); color: #165e39; }
 
 .pm-sec { padding: 8rem 0; background: var(--paper); color: var(--ink); }
 .pm-sec-alt { padding: 8rem 0; background: var(--paper-2); color: var(--ink); }
@@ -53,12 +52,36 @@
 .pm-card-link { margin-top: auto; padding-top: 1.8rem; font-size: 1.25rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #b83712; display: inline-flex; align-items: center; gap: .6rem; }
 .pm-card-dark .pm-card-link { color: #ff9c7d; }
 .pm-card-link:hover { text-decoration: underline; }
-.pm-card[hidden] { display: none; }
+.pm-card[hidden], [data-filter-section][hidden] { display: none; }
+
+/* work page: films in sections */
+.pm-films { scroll-margin-top: 10rem; }
+.pm-films .pm-card { scroll-margin-top: 10rem; }
+.pm-films + .pm-films { margin-top: 11rem; }
+#flagsmith-hook2 .watch { bottom: auto; top: 1rem; }
+.pm-films-head { display: grid; grid-template-columns: 1fr 48rem; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+.pm-films-head h2 { font-size: 4rem; }
+.pm-films-head p { font-size: 1.6rem; line-height: 1.6; color: rgba(255,255,255,.68); }
+.pm-films-sub { font-size: 2rem; font-weight: 500; margin: 5.6rem 0 2rem; }
+.pm-films .pm-card { padding: 1.4rem 1.4rem 2.4rem; }
+.pm-films .pm-card-media { display: block; width: 100%; padding: 0; margin-bottom: 0; cursor: pointer; }
+.pm-films .pm-card-media img { transition: transform .8s var(--ease-out); }
+.pm-play:hover img { transform: scale(1.03); }
+.pm-play .watch { left: auto; right: 1rem; bottom: 1rem; width: 4rem; height: 4rem; padding: 0; justify-content: center; border-radius: 50%; }
+.pm-play:hover .watch, .pm-play:focus-visible .watch { background: #c83c14; border-color: #c83c14; }
+.pm-card-copy { display: flex; flex-direction: column; flex: 1; padding: 2.2rem 1rem 0; }
+.pm-card-copy h3, .pm-card-copy h4 { font-size: 2.4rem; font-weight: 500; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .5rem; }
+.pm-card-dark .pm-card-format { font-size: 1.3rem; color: #ffb39b; margin-bottom: 1.2rem; }
+.pm-card-side { display: grid; grid-template-columns: 15rem 1fr; gap: .6rem; }
+.pm-films .pm-card-side { padding-bottom: 1.4rem; }
+.pm-films .pm-card-media.vertical { width: 15rem; max-height: none; margin: 0; align-self: start; }
+.pm-card-side .pm-card-copy { padding-top: 1rem; padding-bottom: .6rem; }
+.pm-card-side .pm-card-link { text-align: left; }
 
 /* Watch page */
 .pm-player-wrap { margin-top: 3.4rem; border-radius: 1.8rem; overflow: hidden; background: #000; border: 1px solid var(--line-d); aspect-ratio: 16 / 9; }
 .pm-player-wrap video { width: 100%; height: 100%; display: block; background: #000; }
-.pm-disclaimer { margin-top: 2.2rem; padding: 1.4rem 1.8rem; border-radius: .8rem; background: rgba(255,91,46,.1); border: 1px solid rgba(255,122,80,.3); font-size: 1.4rem; line-height: 1.55; color: #ffe3d9; }
+.pm-disclaimer { margin-top: .8rem; font-size: 1.3rem; line-height: 1.55; color: rgba(255,255,255,.58); }
 .pm-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; margin-top: 3rem; padding-top: 2.6rem; border-top: 1px solid var(--line-d); }
 .pm-spec dt { font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.58); margin-bottom: .5rem; }
 .pm-spec dd { font-size: 1.55rem; font-weight: 500; color: #fff; }
@@ -145,6 +168,11 @@ a.tag:hover { background: var(--ink); color: #fff; }
 @media (max-width: 720px) {
   .pm-hero h1, .pm-hero-dark h1 { font-size: 3.8rem; }
   .pm-grid-2, .pm-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .pm-films + .pm-films { margin-top: 8rem; }
+  .pm-films-head { grid-template-columns: 1fr; gap: 1.6rem; margin-bottom: 3rem; }
+  .pm-films-head p { font-size: 1.85rem; }
+  .pm-films-sub { font-size: 2.2rem; }
+  .pm-card-dark .pm-card-format { font-size: 1.6rem; }
   .pm-cta-box { padding: 3.4rem 2.4rem; }
   .pm-sec, .pm-sec-alt, .pm-sec-dark { padding: 6rem 0; }
   .pm-specs { grid-template-columns: 1fr 1fr; }

@@ -8,13 +8,14 @@
   "themeColor": "#f2f0eb",
   "defaultOgImage": "/assets/og/og-default.jpg",
   "contactEmail": "",
-  "formEndpoint": "",
+  "formEndpoint": "https://formspree.io/f/moewpyzr",
   "bookingUrl": "",
+  "finalQualityUrl": "https://drive.google.com/drive/folders/1uIYqThAUJgKIlUEw59GnsawO0_r1iEEz?usp=sharing",
   "legalEntity": "Plavio Motion [CONFIRM LEGAL ENTITY]",
   "jurisdiction": "[CONFIRM COUNTRY / STATE]",
   "authorName": "Plavio Motion Editorial Team",
   "authorUrl": "/about/",
   "socialProfiles": [],
   "aiCrawlerPolicy": "open",
-  "publishDate": "2026-12-20"
+  "publishDate": "2026-12-24"
 }

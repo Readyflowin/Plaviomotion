@@ -17,8 +17,8 @@ Explaining cloud compliance, durable queues, or AI agents takes different instin
 ### 3. Research & Scriptwriting Ownership
 Clarify immediately whether the agency **writes the brief and script** or merely animates whatever you send. If your team already has a great scriptwriter, hiring a pure execution studio can save money. If you don't, skipping strategy creates hidden workload for your PMM.
 
-### 4. Honest Portfolio Labeling *(Concept vs. Client)*
-Younger studios frequently publish self-initiated spec or concept films for real software brands to prove their craft—that is completely legitimate *when labeled transparently*. Passing concept work off as commissioned client wins (or inventing vague *"300% lift"* metrics) is a major integrity warning.
+### 4. Honest Portfolio Labeling *(Independent vs. Client)*
+Younger studios frequently publish self-initiated spec films for real software brands to prove their craft—that is completely legitimate *when labeled transparently*. Passing spec work off as commissioned client wins (or inventing vague *"300% lift"* metrics) is a major integrity warning.
 
 ### 5. Structured Creative Direction & Approval Gates
 Look for explicit milestone locks: **Research/Brief → Script → Style Frames / Storyboard → Animation → Sound & Cutdowns.** Ask how many revision rounds sit inside each gate—and what happens when feedback arrives late.
@@ -37,7 +37,7 @@ With **62% of surveyed marketing teams using or planning to adopt AI in video wo
 ## 10 Discovery-Call Questions to Ask Every Shortlist
 
 1. *"Can you send 2–3 full videos—not a montage—most similar to our buyer complexity?"*
-2. *"Which pieces in your portfolio are commissioned client work vs. self-initiated concept films?"*
+2. *"Which pieces in your portfolio are commissioned client work vs. self-initiated films?"*
 3. *"Who writes the script, and what inputs do you need from our team during week one?"*
 4. *"How much calendar time will my founder or PMM actually spend reviewing?"*
 5. *"Who works on our project day to day after the sales call ends?"*
@@ -54,7 +54,7 @@ With **62% of surveyed marketing teams using or planning to adopt AI in video wo
 - **They never ask about your ICP, objections, or funnel stage** before quoting a price.
 - **They refuse to show full-length work** or hide behind generic templates disguised as custom motion.
 - **"Unlimited revisions" with zero written process**—usually signals slow queues or painful scope arguments later.
-- **Unwillingness to discuss concept labeling, contractor IP, or realistic timelines.**
+- **Unwillingness to discuss which work was commissioned, contractor IP, or realistic timelines.**
 
 Need budget context before comparing quotes? Read **[How Much Does a SaaS Explainer Video Cost in 2027?](/insights/saas-explainer-video-cost-2027/)**. Still deciding whether to hire internally or engage a partner? Check **[In-House Video Production vs. Outsourcing](/insights/in-house-video-vs-outsourcing-saas/)** and **[Retainers vs. One-Off Projects](/insights/video-content-retainers-vs-one-off-projects/)**.
 
@@ -62,7 +62,7 @@ Need budget context before comparing quotes? Read **[How Much Does a SaaS Explai
 
 ### Run this exact checklist on us
 
-We're transparent about being a focused, strategy-first agency with an openly labeled **independent concept portfolio**—no inflated claims, no disguised spec logos.
+We're transparent about being a focused, strategy-first agency with a portfolio of **independent films** that we say plainly were not commissioned—no inflated claims, no disguised spec logos.
 
 Inspect our full **[selected work](/work/)**, learn who's behind the studio on **[About](/about/)**, compare our **[services](/services/)**, or **[book a 30-minute call](/book-a-call/)** and put every question above straight to us.
 

@@ -8,6 +8,7 @@
     "dev": "node build.js && node scripts/dev-server.js",
     "preview": "node scripts/dev-server.js",
     "audit": "node scripts/audit.js",
-    "check": "node build.js && node scripts/audit.js"
+    "check": "node build.js && node scripts/audit.js",
+    "upload:videos": "node scripts/upload-r2.js"
   }
 }

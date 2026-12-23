@@ -36,7 +36,7 @@ When you write scripts *without* those two anchors, you get generic buzzwords li
 | **Data ingestion / AI prep** | *"Multi-format document parser with JSON schema extraction."* | *"Feed messy vendor PDFs and decks into your AI app cleanly—without writing brittle regex scrapers."* |
 | **Form / workflow builder** | *"Conditional logic, webhooks, and custom styling blocks."* | *"Replace ugly enterprise forms with conditional flows that qualify leads before they hit your CRM."* |
 
-*(These four rewrites mirror broad software categories—including themes explored in our self-initiated `Inngest`, `Sprinto`, `Unstructured`, and `Tally` concept pieces—and are **illustrative examples**, not client case studies.)*
+*(These four rewrites mirror broad software categories—including themes explored in our independent `Inngest` and `Sprinto` films—and are **illustrative examples**, not client case studies.)*
 
 ---
 
@@ -64,7 +64,7 @@ Pair this article with **[How to Define Your SaaS ICP](/insights/define-saas-ide
 
 ### Strategy and scripting come before animation at Plavio Motion
 
-Every film we make starts with positioning notes and a script built around one concrete buyer moment—not animating a feature bullet list. Explore how that played out in our **[Inngest](/work/inngest/)** and **[Sprinto](/work/sprinto/)** concept breakdowns, or **[book a 30-minute call](/book-a-call/)** if your current site reads like a spec sheet.
+Every film we make starts with positioning notes and a script built around one concrete buyer moment—not animating a feature bullet list. Explore how that played out in our **[Inngest](/work/inngest/)** and **[Sprinto](/work/sprinto/)** breakdowns, or **[book a 30-minute call](/book-a-call/)** if your current site reads like a spec sheet.
 
 ---
 

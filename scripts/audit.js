@@ -119,6 +119,16 @@ for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'huma
   if (!fs.existsSync(path.join(DIST, f))) problems.push(`(site)  missing ${f}`);
 }
 
+// videos are served from Cloudflare R2: none may ship with the site, and every one used must be in videos.json
+const VIDEOS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src/_data/videos.json'), 'utf8'));
+const onR2 = new Set([...Object.values(VIDEOS.hosted).map(n => `${VIDEOS.folder}/${n}`), ...VIDEOS.previews.map(n => `preview/${n}`)]);
+for (const f of fs.readdirSync(DIST, { recursive: true })) if (/\.(mp4|mov|webm)$/i.test(f)) problems.push(`(site)  video shipped with the site: ${f}`);
+for (const [r, html] of Object.entries(htmlByRoute)) {
+  for (const m of html.matchAll(/\/videos\/([a-z0-9-]+\/[a-z0-9-]+)\.mp4/g)) if (!onR2.has(m[1])) warn(r, `video not listed in videos.json: ${m[1]}`);
+  for (const m of html.matchAll(/data-(?:watch|video)="([^"]+)"/g)) if (!VIDEOS.hosted[m[1]]) warn(r, `no hosted film for "${m[1]}"`);
+  for (const m of html.matchAll(/data-video="([^"]+)"/g)) if (!VIDEOS.previews.includes(m[1])) warn(r, `no autoplay clip for "${m[1]}"`);
+}
+
 const inboundReport = Object.keys(htmlByRoute).filter(r => r.startsWith('/insights/') && r !== '/insights/')
   .map(r => [r, inbound[r] ? inbound[r].size : 0]).sort((a, b) => a[1] - b[1]);
 

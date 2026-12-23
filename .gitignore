@@ -1,7 +1,10 @@
-Previous work/
 dist/
 node_modules/
 .env
 .env.*
 *.log
 
+# Videos live on Cloudflare R2 and in "Plavio Motion Videos" on the Desktop, never in the site
+*.mp4
+*.mov
+*.webm

@@ -64,7 +64,7 @@ Continue with **[How Much Does a SaaS Explainer Video Cost in 2027?](/insights/s
 
 ### Which 1–2 formats actually belong on your roadmap this quarter?
 
-Plavio Motion covers strategy, scripts, explainers, demos, launch films, 2D/3D motion graphics, and short-form/repurposed series. Browse our **[full services overview](/services/)**, explore our **[independent concept portfolio](/work/)** (Inngest, Sprinto, Luminos AI, Cytix, Tenyks, Tally and Vore), or **[book a 30-minute call](/book-a-call/)** to prioritize honestly.
+Plavio Motion covers strategy, scripts, explainers, demos, launch films, 2D/3D motion graphics, and short-form/repurposed series. Browse our **[full services overview](/services/)**, explore our **[selected work](/work/)** (Inngest, QStash, Sprinto, Tinybird, Infisical, Jam, Flagsmith, Knock, Orb, Luminos AI and Argos CI), or **[book a 30-minute call](/book-a-call/)** to prioritize honestly.
 
 ---
 

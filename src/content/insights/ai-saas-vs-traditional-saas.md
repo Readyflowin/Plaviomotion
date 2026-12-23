@@ -46,7 +46,7 @@ Explore adjacent guides: **[Should You Build a SaaS in 2027?](/insights/should-y
 
 ---
 
-*Concept note:* When you are ready to communicate an AI workflow clearly to skeptical buyers, see how our self-initiated **[Luminos AI concept](/work/luminos-ai/)** approaches visual product clarity.
+*A film to look at:* When you are ready to communicate an AI workflow clearly to skeptical buyers, see how our **[Luminos AI film](/work/luminos-ai/)** approaches visual product clarity.
 
 ---
 

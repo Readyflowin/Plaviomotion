@@ -48,7 +48,7 @@ Assume a fictional compliance automation SaaS (`illustrative example, not a clie
 - **Before (Menu Tour):** *"Welcome to AcmeGRC. Today I'll walk you through our dashboard, control library, evidence collector, integration hub, and audit tracker. First, let's click Settings to connect your cloud provider…"*
 - **After (Problem-Led):** *"An enterprise prospect just emailed: 'Can you send your SOC 2 before Friday?' Normally that triggers three days of hunting through spreadsheets. Here's how one request goes from inbox to verified trust-portal link in forty seconds."*
 
-Notice the difference: **exact buyer trigger first, zero sidebar tour, one concrete payoff.** *(For a stylized 3D concept application of that exact compliance trigger, see our self-initiated [Sprinto concept breakdown](/work/sprinto/).)*
+Notice the difference: **exact buyer trigger first, zero sidebar tour, one concrete payoff.** *(For a stylized 3D take on that exact compliance trigger, see our [Sprinto breakdown](/work/sprinto/).)*
 
 ---
 
@@ -68,7 +68,7 @@ If your core bottleneck turns out to be *category comprehension* rather than wor
 
 ### Want a tighter demo story—not just a faster screen recording?
 
-At Plavio Motion, we script around the buyer moment first, then rebuild and animate clean UI sequences so nothing competes for the viewer's eye. Browse **[SaaS explainer & demo services](/services/saas-explainer-videos/)**, inspect our **[Inngest](/work/inngest/)** and **[Sprinto](/work/sprinto/)** independent concept pieces, or **[book a 30-minute call](/book-a-call/)** to walk through what isn't converting today.
+At Plavio Motion, we script around the buyer moment first, then rebuild and animate clean UI sequences so nothing competes for the viewer's eye. Browse **[SaaS explainer & demo services](/services/saas-explainer-videos/)**, inspect our **[Inngest](/work/inngest/)** and **[Sprinto](/work/sprinto/)** films, or **[book a 30-minute call](/book-a-call/)** to walk through what isn't converting today.
 
 ---
 

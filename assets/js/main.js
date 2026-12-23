@@ -10,6 +10,11 @@
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  // All videos come from Cloudflare R2: 'full' is the click-to-watch film, 'preview' the small silent autoplay clip.
+  const videoUrl = (kind, name) => {
+    const v = CONFIG.videos;
+    return kind === 'full' ? `${v.base}/${v.folder}/${v.hosted[name]}.mp4` : `${v.base}/preview/${name}.mp4`;
+  };
   const root = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);
@@ -32,7 +37,7 @@
   let lenis = null;
   const initLenis = () => {
     if (lenis || !window.Lenis || reduceMotion) return;
-    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.14, smoothWheel: true });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     const menuEl = document.getElementById('mobileMenu');
@@ -40,10 +45,20 @@
   };
   initLenis();
   if (!lenis) { const ls = document.getElementById('lenisJs'); if (ls) ls.addEventListener('load', initLenis, { once: true }); }
+  let glideTimer = 0;
   const scrollToY = (target, immediate = false) => {
     const off = -(unit() * 8);
-    if (lenis) lenis.scrollTo(target, { immediate, force: true, offset: typeof target === 'number' ? 0 : off });
-    else {
+    if (lenis) {
+      // Longer trips take a little longer, and every trip starts and ends gently.
+      const dist = Math.abs(typeof target === 'number' ? target - scrollY : target.getBoundingClientRect().top + off);
+      lenis.scrollTo(target, {
+        immediate, force: true, offset: typeof target === 'number' ? 0 : off,
+        duration: Math.min(1.9, 0.7 + dist / 3600), easing: t => (1 - Math.cos(Math.PI * t)) / 2,
+        onComplete: () => root.classList.remove('gliding')
+      });
+      // Decorative loops hold still during the trip, so the browser only has to draw the page itself.
+      if (!immediate) { root.classList.add('gliding'); clearTimeout(glideTimer); glideTimer = setTimeout(() => root.classList.remove('gliding'), 2200); }
+    } else {
       const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + scrollY + off;
       scrollTo({ top: y, behavior: immediate || reduceMotion ? 'auto' : 'smooth' });
     }
@@ -130,16 +145,29 @@
   /* ------------------------------------------------------------ nav + mobile menu */
   const nav = $('#nav');
   if (nav) {
-    const onScrollNav = () => nav.classList.toggle('scrolled', scrollY > 40);
-    addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
+    // Observers instead of scroll listeners: measuring the page on every scroll step forced a full layout each time.
+    const mark = document.createElement('i');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none';
+    document.body.prepend(mark);
+    new IntersectionObserver(([e]) => nav.classList.toggle('scrolled', !e.isIntersecting)).observe(mark);
     const themed = $$('[data-theme]').filter(el => el !== nav);
-    const updateNavTheme = () => {
-      const y = nav.offsetHeight / 2;
-      const sec = themed.find(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
-      if (sec && nav.dataset.theme !== sec.dataset.theme) nav.dataset.theme = sec.dataset.theme;
+    let themeIO = null;
+    const watchTheme = () => {
+      if (themeIO) themeIO.disconnect();
+      const y = Math.round(nav.offsetHeight / 2);
+      themeIO = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) nav.dataset.theme = e.target.dataset.theme; }),
+        { rootMargin: `-${y}px 0px -${Math.max(0, innerHeight - y - 1)}px 0px` });
+      themed.forEach(el => themeIO.observe(el));
     };
-    addEventListener('scroll', updateNavTheme, { passive: true }); updateNavTheme();
+    watchTheme();
+    let themeTimer = 0;
+    addEventListener('resize', () => { clearTimeout(themeTimer); themeTimer = setTimeout(watchTheme, 150); });
   }
+
+  /* ------------------------------------------------------------ looping decorations rest while they are off screen */
+  const restIO = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('resting', !e.isIntersecting)), { rootMargin: '80px' });
+  $$('.flow-card, .marquee, .side-mark').forEach(el => restIO.observe(el));
   const menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
   if (menuBtn && menu) {
     const setMenu = open => {
@@ -156,7 +184,7 @@
   const orbit = $('#orbit');
   const reel = $('.reel-frame');
   if (orbit && reel) {
-    const FRAMES = ['inngest', 'luminos', 'sprinto', 'unstructured', 'drive', 'cytix'];
+    const FRAMES = ['inngest', 'qstash', 'sprinto', 'tinybird', 'infisical', 'jam'];
     const ring = $('.orbit-ring', orbit);
     const itemsWrap = $('.orbit-items', orbit);
     const items = FRAMES.map((name, i) => {
@@ -185,8 +213,8 @@
         const s = 0.62 + 0.5 * depth;
         it.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${(-Math.cos(a) * 5).toFixed(2)}deg)`;
         it.el.style.opacity = (0.3 + 0.7 * depth).toFixed(3);
-        it.el.style.zIndex = depth > 0.5 ? 4 : 2;
-        it.el.style.filter = depth < 0.45 ? `blur(${((0.45 - depth) * 4).toFixed(1)}px)` : 'none';
+        const z = depth > 0.5 ? 4 : 2;
+        if (it.z !== z) it.el.style.zIndex = it.z = z;
       });
     };
     let rot = 0, last = performance.now(), orbitVisible = true;
@@ -197,7 +225,7 @@
       new IntersectionObserver(([e]) => { orbitVisible = e.isIntersecting; }).observe(orbit.parentElement);
       const tickOrbit = now => {
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
-        if (orbitVisible && !document.hidden) {
+        if (orbitVisible && !document.hidden && !root.classList.contains('gliding')) {
           const vel = lenis ? Math.abs(lenis.velocity || 0) : 0;
           rot += (9 + Math.min(60, vel * 2.5)) * dt;
           paintOrbit();
@@ -262,12 +290,22 @@
     if (p) p.catch(() => v.addEventListener('canplay', () => { if (wantPlay.has(v) && !document.hidden && !playerOpen()) v.play().catch(() => {}); }, { once: true }));
   };
   const stopPlay = v => { wantPlay.delete(v); if (!v.paused) v.pause(); };
+  // Start a video only once it has stayed in view for a moment and the page is not racing past it.
+  const waiting = new Map();
+  const unsettle = v => { clearTimeout(waiting.get(v)); waiting.delete(v); };
+  const settle = (v, go) => {
+    if (waiting.has(v)) return;
+    const check = () => {
+      if (lenis && Math.abs(lenis.velocity || 0) > 12) { waiting.set(v, setTimeout(check, 120)); return; }
+      waiting.delete(v); go();
+    };
+    waiting.set(v, setTimeout(check, 140));
+  };
   const vio = new IntersectionObserver(entries => entries.forEach(e => {
     const v = e.target;
     if (e.isIntersecting && e.intersectionRatio >= 0.3) {
-      if (!canAutoplay) return;
-      load(v); tryPlay(v);
-    } else stopPlay(v);
+      if (canAutoplay) settle(v, () => { load(v); tryPlay(v); });
+    } else { unsettle(v); stopPlay(v); }
   }), { threshold: [0, 0.3, 0.6] });
   $$('video.vid').forEach(v => vio.observe(v));
   function recheckVideos() { $$('video.vid').forEach(v => { vio.unobserve(v); vio.observe(v); }); }
@@ -277,11 +315,12 @@
     const pair = $$('video', dirPair);
     let pairStarted = false;
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && canAutoplay) {
+      if (e.isIntersecting && canAutoplay) settle(dirPair, () => {
         pair.forEach(load);
         if (!pairStarted) { pairStarted = true; pair.forEach(v => { v.currentTime = 0; }); }
         pair.forEach(tryPlay);
-      } else pair.forEach(stopPlay);
+      });
+      else { unsettle(dirPair); pair.forEach(stopPlay); }
     }, { threshold: 0.35 }).observe(dirPair);
     if (pair.length === 2) pair[0].addEventListener('timeupdate', () => {
       const [a, b] = pair;
@@ -301,22 +340,23 @@
       stage.classList.add('fading');
       setTimeout(() => {
         stage.poster = `/assets/posters/${name}.webp`;
-        stage.dataset.src = `/assets/video/preview/${name}.mp4`;
-        stage.removeAttribute('src'); bar.style.width = 0;
+        stage.dataset.src = videoUrl('preview', name);
+        stage.removeAttribute('src'); bar.style.transform = 'scaleX(0)';
         if (stageVisible && canAutoplay) { stage.src = stage.dataset.src; tryPlay(stage); }
         else if (user && !canAutoplay) stage.load();
         stage.classList.remove('fading');
       }, 280);
     };
-    stage.dataset.src = `/assets/video/preview/${projects[0].dataset.video}.mp4`;
+    stage.dataset.src = videoUrl('preview', projects[0].dataset.video);
     projects.forEach((li, i) => $('button', li).addEventListener('click', () => { if (i !== cur) selectProject(i, true); }));
-    stage.addEventListener('timeupdate', () => { if (stage.duration) bar.style.width = (stage.currentTime / stage.duration * 100) + '%'; });
+    stage.addEventListener('timeupdate', () => { if (stage.duration) bar.style.transform = `scaleX(${(stage.currentTime / stage.duration).toFixed(4)})`; });
     stage.addEventListener('ended', () => selectProject((cur + 1) % projects.length));
     new IntersectionObserver(([e]) => {
       stageVisible = e.isIntersecting;
-      if (stageVisible && canAutoplay) { load(stage); tryPlay(stage); } else stopPlay(stage);
+      if (stageVisible && canAutoplay) settle(stage, () => { load(stage); tryPlay(stage); });
+      else { unsettle(stage); stopPlay(stage); }
     }, { threshold: 0.35 }).observe(stage);
-    const openCurrent = () => { const li = projects[cur]; openPlayer(li.dataset.video, li.dataset.title + ' (independent concept)'); };
+    const openCurrent = () => { const li = projects[cur]; openPlayer(li.dataset.video, li.dataset.title); };
     const ss = $('#stageSound'); if (ss) ss.addEventListener('click', openCurrent);
     stage.addEventListener('click', openCurrent);
   }
@@ -330,7 +370,7 @@
     dlg.classList.toggle('vertical', !!vertical);
     const pt = $('#playerTitle'); if (pt) pt.textContent = title || '';
     pv.poster = `/assets/posters/${name}.webp`;
-    pv.src = `/assets/video/full/${name}.mp4`;
+    if (pv.getAttribute('src') !== videoUrl('full', name)) pv.src = videoUrl('full', name);
     pv.muted = false;
     if (lenis) lenis.stop();
     dlg.showModal();
@@ -349,6 +389,59 @@
     const b = e.target.closest('[data-watch]');
     if (b) openPlayer(b.dataset.watch, b.dataset.title, b.hasAttribute('data-vertical'));
   });
+  // Pointing at a Watch button starts the download, so the film is usually ready by the time it is clicked.
+  if (dlg && pv && !saveData) document.addEventListener('pointerover', e => {
+    const b = e.target.closest && e.target.closest('[data-watch]');
+    if (!b || dlg.open) return;
+    const u = videoUrl('full', b.dataset.watch);
+    if (pv.getAttribute('src') !== u) { pv.preload = 'auto'; pv.src = u; }
+  }, { passive: true });
+
+  /* ------------------------------------------------------------ "final quality" form -> Google Drive folder */
+  const qd = $('#quality'), qf = $('#qualityForm'), qdone = $('#qualityDone');
+  if (qd && qf && qdone) {
+    const err = $('.quality-err', qf), send = $('button[type=submit]', qf), sendLabel = send.textContent;
+    const seen = () => { try { return localStorage.getItem('pm_quality') === '1'; } catch { return false; } };
+    const showDone = () => { qf.hidden = true; qdone.hidden = false; };
+    document.addEventListener('click', e => {
+      if (!e.target.closest('[data-quality]')) return;
+      $$('video').forEach(v => { if ((v === pv || v.controls) && !v.paused) v.pause(); });
+      if (seen()) showDone();
+      if (lenis) lenis.stop();
+      qd.showModal();
+    });
+    $('#qualityClose').addEventListener('click', () => qd.close());
+    qd.addEventListener('pointerdown', e => { if (e.target === qd) qd.close(); });
+    qd.addEventListener('close', () => { if (lenis && !(dlg && dlg.open)) lenis.start(); });
+    qf.addEventListener('input', e => { e.target.classList.remove('invalid'); err.textContent = ''; });
+    qf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = qf.elements, val = k => f[k].value.trim();
+      if (val('fax_number')) return;
+      const bad = [];
+      if (!val('name')) bad.push(f.name);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) bad.push(f.email);
+      [f.name, f.email].forEach(i => i.classList.toggle('invalid', bad.includes(i)));
+      if (bad.length) { err.textContent = 'Please add your name and a valid email.'; bad[0].focus(); return; }
+      if (!val('intent')) { err.textContent = 'Please pick what brings you here.'; f.intent[0].focus(); return; }
+      if (CONFIG.formEndpoint) {
+        const getS = k => { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } };
+        send.disabled = true; send.textContent = 'One moment…';
+        const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 8000);
+        try {
+          await fetch(CONFIG.formEndpoint, {
+            method: 'POST', signal: ctrl.signal,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ form: 'final-quality', name: val('name'), email: val('email'), website: val('website'), intent: val('intent'), film: ($('#playerTitle') || {}).textContent || document.title, page: location.pathname, landingPage: getS('pm_landing'), referrer: getS('pm_referrer') })
+          });
+        } catch { /* a network problem on our side should not keep the visitor from the films */ }
+        clearTimeout(to);
+        send.disabled = false; send.textContent = sendLabel;
+      }
+      try { localStorage.setItem('pm_quality', '1'); } catch { /* storage blocked */ }
+      showDone(); qdone.focus();
+    });
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) $$('video').forEach(v => v !== pv && v.pause());
     else wantPlay.forEach(tryPlay);
@@ -503,6 +596,7 @@
         const cats = (c.dataset.categories || '').split(/\s+/);
         c.hidden = f !== 'all' && !cats.includes(f);
       });
+      $$('[data-filter-section]').forEach(s => { s.hidden = !$('[data-filter-item]:not([hidden])', s); });
     }));
   });
 
@@ -512,22 +606,22 @@
     const type = new URLSearchParams(location.search).get('type');
     if (type === 'call') {
       tyTitle.textContent = 'Your call is booked.';
-      tyBody.textContent = 'Check your inbox for the calendar invite and meeting link. While you wait, feel free to watch two concept breakdowns below.';
+      tyBody.textContent = 'Check your inbox for the calendar invite and meeting link. While you wait, feel free to watch two of our films below.';
     }
   }
 
   /* ------------------------------------------------------------ footer mega wordmark parallax */
   const mega = $('.mega-word');
   if (mega && !reduceMotion) {
+    let megaOn = false;
     const tickMega = () => {
+      if (!megaOn) return;
       const r = mega.parentElement.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) {
-        const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight * 0.4)));
-        mega.style.setProperty('--my', ((1 - p) * 8 * unit()).toFixed(1) + 'px');
-      }
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight * 0.4)));
+      mega.style.transform = `translate(-50%, ${((1 - p) * 8 * unit()).toFixed(1)}px)`;
       requestAnimationFrame(tickMega);
     };
-    requestAnimationFrame(tickMega);
+    new IntersectionObserver(([en]) => { const was = megaOn; megaOn = en.isIntersecting; if (megaOn && !was) requestAnimationFrame(tickMega); }).observe(mega.parentElement);
   }
 
   /* ------------------------------------------------------------ smooth in-page anchor links only */

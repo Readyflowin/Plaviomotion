@@ -39,19 +39,19 @@ Those exact principles translate straight into stronger landing pages, sales dec
 
 Not every AI product benefits from the same video format. Choose based on **what is hardest for the buyer to picture**:
 
-1. **Concept Metaphor Motion** — Best when the underlying system has *no meaningful screen* (queues, orchestration, vector pipelines, data ingestion). Visual metaphors make abstract mechanics instantly tangible.
+1. **Visual Metaphor Motion** — Best when the underlying system has *no meaningful screen* (queues, orchestration, vector pipelines, data ingestion). Visual metaphors make abstract mechanics instantly tangible.
 2. **Recreated / Stylized Workflow UI** — Best for homepage explainers and product launches. Rebuilding key interface panels cleanly (stripping clutter, enlarging text, smoothing transitions) lets viewers follow the *input → reasoning → output* story in 30–60 seconds without squinting at raw 14px dashboard fonts.
 3. **Focused Real-Product Recording** — Best for mid-funnel evaluation, developer docs, and skeptics who want unvarnished proof that the tool runs today. Show real latency (or transparently note edited waits) and real messy data—not only toy prompts.
 
-### Three concrete examples *(independent concept work)*
+### Three concrete examples
 
-Every example below is a **self-initiated independent concept piece** from Plavio Motion's portfolio—built to illustrate how we think about invisible software, not commissioned or endorsed by the companies shown:
+Every example below is an **independent film** from Plavio Motion's portfolio—built to show how we think about invisible software, not commissioned or endorsed by the companies shown:
 
-- **Invisible data pipelines → Motion Graphics Metaphor (`Unstructured` concept):** Turning unstructured PDFs, slides, and emails into clean AI-ready data is visually dry if shown as JSON text scrolling past. Stylized 2D/3D motion turns messy raw inputs into legible, ordered streams so business buyers immediately get *why* data prep matters. *(See the [Unstructured concept](/work/#unstructured).)*
-- **AI workflow reliability → Physical System Metaphor (`Inngest` concept):** Retries, queues, and concurrency are easy for backend engineers to respect and hard for non-engineers to picture. Turning each step of an AI workflow into a physical station on a production line makes failure and recovery instantly obvious without dumbing down the truth. *(See the [Inngest concept breakdown](/work/inngest/).)*
-- **AI product storytelling → Story + Recreated UI (`Luminos AI` concept):** Pairs clean framing with focused interface motion to connect an abstract AI promise straight to a recognizable workflow moment. *(See the [Luminos AI concept breakdown](/work/luminos-ai/).)*
+- **Invisible credentials → Motion Graphics Metaphor (`Infisical`):** API keys, passwords, and access tokens are visually dry if shown as strings in a config file. Stylized 3D motion turns each secret into a physical card that can scatter, be stored, and be rotated, so business buyers immediately get *why* secrets management matters. *(See the [Infisical film](/work/infisical/).)*
+- **AI workflow reliability → Physical System Metaphor (`Inngest`):** Retries, queues, and concurrency are easy for backend engineers to respect and hard for non-engineers to picture. Turning each step of an AI workflow into a physical station on a production line makes failure and recovery instantly obvious without dumbing down the truth. *(See the [Inngest breakdown](/work/inngest/).)*
+- **AI product storytelling → Story + Recreated UI (`Luminos AI`):** Pairs clean framing with focused interface motion to connect an abstract AI promise straight to a recognizable workflow moment. *(See the [Luminos AI breakdown](/work/luminos-ai/).)*
 
-*(We also break down why one automation story can take two totally different visual directions—clean approachable 2.5D vs. cinematic 3D—in our [n8n creative-direction comparison](/work/#n8n-2d).)*
+*(We also break down why two developer tools can call for totally different visual directions—bold graphic 2D vs. cinematic 3D—in our [Argos CI](/work/argos/) and [Infisical](/work/infisical/) films.)*
 
 ---
 
@@ -72,9 +72,9 @@ For the product-model economics behind *why* AI trust takes extra work, read [Bu
 
 ### Explaining an AI product that's harder to show than to build?
 
-Plavio Motion helps B2B SaaS and AI teams turn invisible workflows, data pipelines, and agent products into sharp stories, recreated UI motion, and concept-led videos—starting with buyer research and scripts before animation begins.
+Plavio Motion helps B2B SaaS and AI teams turn invisible workflows, data pipelines, and agent products into sharp stories, recreated UI motion, and metaphor-led videos—starting with buyer research and scripts before animation begins.
 
-Explore our **[Luminos AI](/work/luminos-ai/)** and **[Inngest](/work/inngest/)** concept breakdowns, browse our **[explainer & demo video service](/services/saas-explainer-videos/)**, or **[book a 30-minute call](/book-a-call/)** to talk through what isn't landing yet.
+Explore our **[Luminos AI](/work/luminos-ai/)** and **[Inngest](/work/inngest/)** breakdowns, browse our **[explainer & demo video service](/services/saas-explainer-videos/)**, or **[book a 30-minute call](/book-a-call/)** to talk through what isn't landing yet.
 
 ---
 

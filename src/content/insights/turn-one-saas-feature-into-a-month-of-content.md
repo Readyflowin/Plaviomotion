@@ -53,9 +53,9 @@ Repurposing feels painful when teams treat it as an afterthought (*"Hey, can you
 3. **Export textless / clean masters.** Save a version without burned-in bottom captions alongside your captioned export so you can test new hooks or drop fresh overlays without re-rendering animation.
 4. **Assume sound-off viewing first.** On LinkedIn feeds especially, strong on-screen kinetic typography and clean captions carry the story long before someone taps unmute.
 
-### What this looks like in different formats *(concept examples)*
+### What this looks like in different formats
 
-In Plavio Motion's own **independent concept portfolio**, different cuts serve distinct jobs: a wider **16:9 launch film** like the `Cytix` concept frames the full release moment for a website or announcement, while brisk **9:16 vertical spots** like the `Tenyks`, `Tally`, and `Vore` concepts are engineered specifically for scroll-stopping stat hooks, tight feature walkthroughs, and punchy launch teasers on mobile feeds. *(See them in our [work library](/work/) — every piece is clearly labeled as a self-initiated concept, not commissioned client work.)*
+In Plavio Motion's own **portfolio of independent films**, different cuts serve distinct jobs: a wider **16:9 product film** like `Tinybird` frames the full story for a website or announcement, while brisk **9:16 vertical spots** like `Jam`, `QStash`, and `Knock` are engineered specifically for problem-first hooks, character-led explainers, and tight workflow stories on mobile feeds. *(See them in our [work library](/work/) — all  )*
 
 ---
 

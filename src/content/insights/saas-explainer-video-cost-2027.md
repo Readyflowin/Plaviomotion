@@ -69,7 +69,7 @@ Before signing any quote—whether $3,000 or $30,000—run these five checks:
 1. **Does the quote separate script/strategy from animation?** If no one is interviewing your team or challenging your messaging, you are paying to animate whatever you already wrote—flaws included.
 2. **Are revision gates explicit?** A healthy scope locks script first, visual style frames second, and motion third. Changing the script after animation finishes blows up every timeline.
 3. **Are usage rights, source files, and third-party licenses spelled out?** Confirm you get full commercial rights to use the finished video across paid and organic channels, and ask whether editable project files cost extra.
-4. **Is spec/concept work labeled honestly?** Self-initiated concept pieces are completely fair in a younger studio's portfolio—pretending they were paid client wins is a trust red flag.
+4. **Is spec work labeled honestly?** Self-initiated pieces are completely fair in a younger studio's portfolio—pretending they were paid client wins is a trust red flag.
 5. **Do you actually need a custom explainer right now?** A good agency will tell you when a tight 60-second UI walkthrough—or a simple founder screen-share—beats spending five figures on custom 3D. *(See our comparison: [SaaS Explainer Video vs. Product Demo](/insights/saas-explainer-video-vs-product-demo/).)*
 
 ---
@@ -78,7 +78,7 @@ Before signing any quote—whether $3,000 or $30,000—run these five checks:
 
 We don't publish rigid package tiers or guess numbers without seeing your product, because a 30-second vertical feature spot and a bespoke 3D launch film require completely different work. After a 30-minute intro call—where we look at your product, audience, channels, and timing—we send back a clear, scoped proposal covering direction, formats, and deliverables, with no packages to decode.
 
-Browse our **[selected work](/work/)** to see the craft level across 2D, UI, and 3D concept films, explore **[SaaS explainer & demo services](/services/saas-explainer-videos/)**, or **[book a 30-minute call](/book-a-call/)** to talk through scope for your roadmap.
+Browse our **[selected work](/work/)** to see the craft level across 2D, UI, and 3D films, explore **[SaaS explainer & demo services](/services/saas-explainer-videos/)**, or **[book a 30-minute call](/book-a-call/)** to talk through scope for your roadmap.
 
 ---
 

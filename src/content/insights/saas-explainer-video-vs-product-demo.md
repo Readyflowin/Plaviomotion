@@ -57,18 +57,18 @@ A 14-minute screen share recorded during a sales call is built for an interactiv
 
 In practice, the cleanest B2B SaaS videos rarely sit at either pure extreme. Instead, they live on a spectrum:
 
-1. **Pure Concept Explainer** — Stylized 2D/3D visual metaphors when the core product is invisible or deeply technical.
+1. **Pure Metaphor Explainer** — Stylized 2D/3D visual metaphors when the core product is invisible or deeply technical.
 2. **Hybrid Story + Recreated UI** — Opens with a sharp buyer problem and concise visual metaphor (explainer craft), then smoothly transitions into clean, simplified, brand-matched UI sequences showing real product mechanics (demo proof).
 3. **Focused Product Walkthrough** — Real or rebuilt interface, tight cursor choreography, zero filler, showing one end-to-end feature flow.
 
-### How that spectrum looks in practice (independent concept examples)
+### How that spectrum looks in practice
 
-To keep things concrete—and transparent—every example below is **self-initiated independent concept work** from Plavio Motion's portfolio (not commissioned by or affiliated with the brands shown):
+To keep things concrete—and transparent—every example below is an **independent film** from Plavio Motion's portfolio (not commissioned by or affiliated with the brands shown):
 
-- **Abstract infrastructure → Concept Explainer (`Inngest` concept):** Retries, queues, and durable concurrency are hard to picture from code snippets alone. Rather than filming a terminal scrolling past, the concept turns each step of an AI workflow into a physical station on a production line so failure and recovery are immediately visible. *(See the [Inngest concept breakdown](/work/inngest/).)*
-- **Low-excitement enterprise workflow → Narrative 3D Explainer (`Sprinto` concept):** Compliance tools stall deals during security reviews, yet nobody eagerly reads a SOC 2 checklist. The film follows a single buyer trigger—*"Can you share your SOC 2?"*—through a playful 3D world from inbox request to instant answer. *(See the [Sprinto concept breakdown](/work/sprinto/).)*
-- **AI platform value → Hybrid Story + UI (`Luminos AI` concept):** Pairs clear conceptual framing with interface motion so viewers connect the promised outcome directly to an actual product experience. *(See the [Luminos AI concept breakdown](/work/luminos-ai/).)*
-- **Familiar software category → Brisk Feature Walkthrough (`Tally` concept):** Form builders don't need abstract world-building. A focused 50-second vertical walkthrough shows the feature flow cleanly and fast. *(See the [Tally concept](/work/#tally).)*
+- **Abstract infrastructure → Metaphor Explainer (`Inngest`):** Retries, queues, and durable concurrency are hard to picture from code snippets alone. Rather than filming a terminal scrolling past, the film turns each step of an AI workflow into a physical station on a production line so failure and recovery are immediately visible. *(See the [Inngest breakdown](/work/inngest/).)*
+- **Low-excitement enterprise workflow → Narrative 3D Explainer (`Sprinto`):** Compliance tools stall deals during security reviews, yet nobody eagerly reads a SOC 2 checklist. The film follows a single buyer trigger—*"Can you share your SOC 2?"*—through a playful 3D world from inbox request to instant answer. *(See the [Sprinto breakdown](/work/sprinto/).)*
+- **AI platform value → Hybrid Story + UI (`Luminos AI`):** Pairs clear conceptual framing with interface motion so viewers connect the promised outcome directly to an actual product experience. *(See the [Luminos AI breakdown](/work/luminos-ai/).)*
+- **Familiar problem → Brisk Feature Walkthrough (`Jam`):** Bug reporting doesn't need abstract world-building. A focused 39-second film shows the bug, the replay, and the shared link cleanly and fast. *(See the [Jam film](/work/jam/).)*
 
 Notice what changes across those four examples: **the category dictates the format**, not the other way around.
 
@@ -106,7 +106,7 @@ Before you write a brief—or ask any studio for a quote—answer three question
 
 Every project at Plavio Motion starts with audience research, positioning notes, and a script before a single frame is animated—whether you need a category-defining explainer, a sharp hybrid UI film, or a tight workflow walkthrough.
 
-Explore our **[SaaS explainer & demo video service](/services/saas-explainer-videos/)**, browse our **[selected concept work](/work/)**, or **[book a 30-minute intro call](/book-a-call/)**—we'll look at your product and give you an honest recommendation on which format to tackle first.
+Explore our **[SaaS explainer & demo video service](/services/saas-explainer-videos/)**, browse our **[selected work](/work/)**, or **[book a 30-minute intro call](/book-a-call/)**—we'll look at your product and give you an honest recommendation on which format to tackle first.
 
 ---
 

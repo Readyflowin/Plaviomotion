@@ -1,0 +1,40 @@
+{
+  "_note": "All site videos are served from Cloudflare R2; none are kept in this project or deployed to Vercel. publicBaseUrl is the public address of the bucket (https://pub-….r2.dev or a custom domain), never the S3 endpoint and never a key. `hosted` maps the site video names to the click-to-play files in videos/<folder>/. `previews` lists the small silent autoplay clips in videos/preview/. The source files live next to this project, in \"Plavio Motion Videos/Site videos/\" on the Desktop; run `npm run upload:videos` after changing one.",
+  "folder": "web",
+  "publicBaseUrl": "https://pub-523b69b139fa499e84efbfb6f3ff92c7.r2.dev",
+  "hosted": {
+    "inngest": "inngest-desktop",
+    "sprinto": "sprinto-desktop",
+    "luminos": "luminos-ai-desktop",
+    "qstash": "qstash-desktop",
+    "tinybird": "tinybird-desktop",
+    "jam": "jam-desktop",
+    "infisical": "infisical-desktop",
+    "argos": "argos-ci-desktop",
+    "orb": "orb-desktop",
+    "knock": "knock-desktop",
+    "flagsmith": "flagsmith-hook1-desktop",
+    "flagsmith-hook2": "flagsmith-hook2-desktop",
+    "flagsmith-hook3": "flagsmith-hook3-desktop",
+    "knock-mobile": "knock-mobile",
+    "qstash-mobile": "qstash-mobile",
+    "tinybird-mobile": "tinybird-mobile",
+    "jam-mobile": "jam-mobile",
+    "infisical-mobile": "infisical-mobile",
+    "argos-mobile": "argos-ci-mobile"
+  },
+  "previews": [
+    "reel",
+    "inngest",
+    "sprinto",
+    "qstash",
+    "orb",
+    "flagsmith",
+    "tinybird",
+    "jam-mobile",
+    "qstash-mobile",
+    "knock-mobile",
+    "argos-mobile",
+    "infisical-mobile"
+  ]
+}
