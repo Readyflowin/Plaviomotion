@@ -1042,9 +1042,17 @@ for (const a of INSIGHTS) {
 // 9. Build /book-a-call/
 {
   const bc = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Book a call', path: '/book-a-call/' }]);
-  const embed = SITE.bookingUrl
-    ? `<iframe src="${esc(SITE.bookingUrl)}" title="Schedule an intro call with Plavio Motion" loading="lazy"></iframe>`
-    : `<div style="max-width:48rem"><span class="pm-badge pm-badge-accent">Setup required</span><h2 style="font-size:2.6rem;margin:1.6rem 0 1rem">Calendar link not connected yet</h2><p style="font-size:1.55rem;color:#4a4741;line-height:1.6">Add your live Cal.com or Calendly URL to <code>bookingUrl</code> in <code>src/_data/site.json</code> and rebuild to embed live scheduling here.</p><a href="/contact/" class="btn-orange" style="margin-top:2.4rem">Use the inquiry form instead</a></div>`;
+  // Cal.com inline calendar. bookingUrl in src/_data/site.json is the only thing to change if the link changes.
+  const calLink = (SITE.bookingUrl.match(/^https:\/\/cal\.com\/([\w-]+\/[\w-]+)$/) || [])[1];
+  if (!calLink) throw new Error('site.json bookingUrl must look like https://cal.com/<name>/<event>');
+  const embed = `<div id="calInline" class="pm-cal"></div>
+      <p class="pm-cal-alt">Calendar not showing? <a href="${esc(SITE.bookingUrl)}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>`;
+  const calScript = `<script>
+(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal, ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var ns = ar[1]; api.q = api.q || []; if (typeof ns === 'string') { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ['initNamespace', ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+Cal('init', 'intro', { origin: 'https://app.cal.com' });
+Cal.ns.intro('inline', { elementOrSelector: '#calInline', calLink: ${JSON.stringify(calLink)}, config: { layout: 'month_view', theme: 'light' } });
+Cal.ns.intro('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#c83c14' }, dark: { 'cal-brand': '#c83c14' } } });
+</script>`;
   const html = headHtml({
     title: 'Book an Intro Call | Plavio Motion',
     description: 'Schedule a 30-minute, no-pressure intro call with Plavio Motion to discuss your SaaS explainer, product launch video, or monthly content partnership.',
@@ -1057,10 +1065,10 @@ for (const a of INSIGHTS) {
     <h1>Pick a time that <b>fits your calendar.</b></h1>
     <p class="lead">No slide deck, no high-pressure pitch. We'll look at your product, what isn't landing yet, and tell you honestly which formats make sense. Prefer async? <a href="/contact/" style="color:#b83712;text-decoration:underline">Send a brief instead</a>.</p>
   </div></section>
-  <section class="pm-sec" data-theme="light"><div class="wrap pm-grid-2" style="align-items:start">
+  <section class="pm-sec" data-theme="light"><div class="wrap">
     <div class="pm-book-frame">${embed}</div>
-    <div class="pm-card">
-      <h3>What we'll cover in 30 minutes</h3>
+    <div class="pm-card pm-book-notes">
+      <h2>What we'll cover in 30 minutes</h2>
       <ul class="pm-list-check">
         <li>Your product, ideal customers, and current communication bottleneck</li>
         <li>Whether one project or a monthly rhythm fits your next quarter</li>
@@ -1069,7 +1077,7 @@ for (const a of INSIGHTS) {
       <p style="margin-top:2.4rem;font-size:1.45rem;color:#625d54">No slots work in your timezone? <a href="/contact/" style="color:#b83712;text-decoration:underline">Send an inquiry note</a> and we'll follow up within one business day.</p>
     </div>
   </div></section>
-</main>\n${footerHtml()}`;
+</main>\n${footerHtml()}`.replace('</body>', () => calScript + '\n</body>');
   writeRoute('/book-a-call/', html);
 }
 
@@ -1126,7 +1134,7 @@ writeRoute('/privacy/', headHtml({
     <p>When you submit our inquiry form, we collect your name, work email, company/website (optional), selected needs, message, and basic referral metadata (landing page and UTM parameters) strictly to respond to your inquiry.</p>
     <p>When you ask to see a film in final quality, we collect your name, email, website (optional) and what brought you here, so we know who is watching and can follow up about video work. Your browser remembers that you filled in the form, so you are not asked again. The films themselves open in Google Drive, which has its own privacy policy.</p>
     <h2>Third-party services</h2>
-    <ul><li><strong>Form delivery:</strong> Both forms are delivered to us by Formspree, which processes and stores the details you submit.</li><li><strong>Scheduling:</strong> If you book a call, your scheduling details are processed by your embedded calendar provider (e.g., Cal.com or Calendly).</li><li><strong>Analytics:</strong> Add disclosure matching your live analytics provider (cookieless analytics vs. GA4).</li></ul>
+    <ul><li><strong>Form delivery:</strong> Both forms are delivered to us by Formspree, which processes and stores the details you submit.</li><li><strong>Scheduling:</strong> If you book a call, your name, email and any answers you give are processed by Cal.com, which runs the calendar on our booking page.</li><li><strong>Analytics:</strong> Add disclosure matching your live analytics provider (cookieless analytics vs. GA4).</li></ul>
     <h2>Contact &amp; data requests</h2>
     <p>To request access, correction, or deletion of submitted inquiry data, reach out via our <a href="/contact/">contact page</a>.</p>
   </div></section>
